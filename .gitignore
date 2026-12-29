@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets
+.env
+.env.*
+*.token
+
+# Data: ScanNet++ must never be committed or redistributed
+data/
+datasets/
+scannetpp/
+# (the other folders of the downloader, in case --root points here)
+/splits/
+/metadata/
+/.state/
+# scans, meshes, point clouds, videos and phone photos in any other folder
+*.ply
+*.obj
+*.glb
+*.pcd
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.mkv
+*.npy
+*.npz
+*.pkl
+*.h5
+weights/
+model_weights/
+checkpoints/
+
+# Talk sources: slide files embed dataset frames; only an exported PDF without them may be added
+*.pptx
+*.key
+
+# Run outputs
+outputs/
+runs/
+results/
+masks/
+*.rrd
+*.log
+
+# Written by the tests (hypothesis)
+.hypothesis/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Written by `just server-sync`
+REVISION

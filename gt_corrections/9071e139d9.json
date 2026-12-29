@@ -1,0 +1,56 @@
+{
+ "scene": "9071e139d9",
+ "checked": [
+  "obj_1",
+  "obj_33",
+  "obj_173",
+  "obj_118",
+  "obj_27",
+  "obj_7",
+  "obj_2",
+  "obj_113",
+  "obj_98",
+  "obj_95",
+  "obj_151",
+  "obj_153",
+  "obj_155",
+  "obj_158",
+  "obj_74",
+  "obj_25",
+  "obj_38",
+  "obj_70",
+  "obj_81",
+  "obj_165",
+  "obj_15",
+  "obj_17",
+  "obj_28",
+  "obj_99",
+  "obj_101",
+  "obj_106",
+  "obj_111",
+  "obj_152",
+  "obj_154",
+  "obj_170"
+ ],
+ "corrections": [
+  {
+   "thing": "obj_7",
+   "parent": "obj_24",
+   "relation": "in",
+   "reason": "agent-judged check: in edge"
+  },
+  {
+   "thing": "obj_2",
+   "parent": "obj_24",
+   "relation": "in",
+   "reason": "agent-judged check: in edge"
+  },
+  {
+   "thing": "obj_113",
+   "parent": "obj_24",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  }
+ ],
+ "uncertain": []
+}

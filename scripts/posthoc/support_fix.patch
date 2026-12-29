@@ -1,0 +1,147 @@
+diff --git a/src/scene_graph_c/pipeline.py b/src/scene_graph_c/pipeline.py
+--- a/src/scene_graph_c/pipeline.py
++++ b/src/scene_graph_c/pipeline.py
+@@ -181,11 +181,22 @@ class SupportSettings:
+     max_range: float = 4.0
+     border_px: int = 4
+     sample_points: int = 64
++    # Occlusion-aware expected frames (notebook 13, amendment 3, fix 2; ``support.py``): > 0 also needs this many
++    # depth-consistent pixels of the fused points (v2 sets it to segdet.min_mask_px). 0 = off. Each of the two fields is
++    # left out of the config dict while at its default, so configs without them keep their hashes.
++    min_expected_px: int = 0
++    expected_depth_tol: float = 0.05
+ 
+     def params(self) -> SupportParams:
+         """The visibility-test thresholds as :class:`SupportParams`."""
+         return SupportParams(
+-            self.min_visible_fraction, self.occlusion_margin, self.max_range, self.border_px, self.sample_points
++            self.min_visible_fraction,
++            self.occlusion_margin,
++            self.max_range,
++            self.border_px,
++            self.sample_points,
++            self.min_expected_px,
++            self.expected_depth_tol,
+         )
+ 
+ 
+@@ -256,13 +267,18 @@ class PipelineConfig:
+         return KIND_PIPELINE if self.depth_source == "iphone" else KIND_GT_REFERENCE
+ 
+ 
++SUPPORT_OPT_IN_FIELDS = ("min_expected_px", "expected_depth_tol")  # dropped from the config dict at their defaults
++SUPPORT_DEFAULTS = {f.name: f.default for f in dataclasses.fields(SupportSettings)}
++
++
+ def config_to_dict(config: PipelineConfig) -> dict:
+     """The config as plain JSON-compatible data (tuples become lists).
+ 
+     ``fusion.exclude_frames`` (if ``FusionParams`` has it) is computed at run time from ``frames_policy_infer`` and is
+     not part of the config. ``segdet`` is left out for the oracle segmenter (it has no effect there), so the run ids of
+-    oracle runs do not change; ``embedding`` is left out while the term is off, for the same reason. Every other
+-    field is always in the dict, defaults included, so a frozen config states
++    oracle runs do not change; ``embedding`` is left out while the term is off, for the same reason, and so are
++    ``support.min_expected_px`` / ``support.expected_depth_tol`` while at their defaults (the occlusion-aware
++    expected frames are off). Every other field is always in the dict, defaults included, so a frozen config states
+     every value and a later change of a default cannot silently change what a frozen file means.
+     """
+     d = json.loads(json.dumps(dataclasses.asdict(config), default=_json_default))
+@@ -273,6 +289,9 @@ def config_to_dict(config: PipelineConfig) -> dict:
+         d.pop("embedding", None)  # off: configs without the block keep their hashes (EmbeddingSettings)
+     if config.pose_source == "colmap":
+         d.pop("pose_source", None)  # the default: configs without the field keep their hashes
++    for name in SUPPORT_OPT_IN_FIELDS:  # at the default: configs without the fields keep their hashes
++        if d["support"][name] == SUPPORT_DEFAULTS[name]:
++            d["support"].pop(name)
+     return d
+ 
+ 
+diff --git a/src/scene_graph_c/support.py b/src/scene_graph_c/support.py
+--- a/src/scene_graph_c/support.py
++++ b/src/scene_graph_c/support.py
+@@ -23,6 +23,16 @@ Conventions
+       frame whose view was rejected is not counted as detected, but it still counts as expected if the object passes the
+       visibility test there, so rejected views can lower the ratio. The ``k_min`` filter uses the same kept frames.
+     * Frames where the object was detected count as expected (union), so ``ratio <= 1``.
++    * Occlusion-aware expected frames (opt-in, ``min_expected_px > 0``; notebook 13, amendment 3, fix 2). A frame that
++      passes the test above is expected only if, in addition, ALL fused points (not the sample) project to at least
++      ``min_expected_px`` distinct depth pixels (anywhere in the image, no border) at which a point is
++      depth-consistent: ``0 < z <= max_range``, the depth value there is valid (finite, > 0) and
++      ``|z - depth| <= expected_depth_tol``.
++      A pixel counts once, however many points fall into it, and counts if any of them is consistent. So the object
++      must be in view, not hidden by something nearer, on the measured surface (points of the far side of the object
++      fail the tolerance) and big enough to give a mask that passes ``segdet`` ``min_mask_px``: a frame in which it
++      can hardly be segmented no longer lowers the ratio. Invalid depth counts as NOT consistent here (a mask there
++      would give no lifted points). With ``min_expected_px`` 0 (the default) the test is exactly the one above.
+ """
+ 
+ from __future__ import annotations
+@@ -43,6 +53,14 @@ class SupportParams:
+     max_range: float = 4.0  # m; points farther than this from the camera (along z) are not expected to be seen
+     border_px: int = 4  # pixels at every image border that do not count as inside
+     sample_points: int = 64  # at most this many object points are projected per frame
++    min_expected_px: int = 0  # > 0: also need this many depth-consistent pixels of all points (module doc); 0 = off
++    expected_depth_tol: float = 0.05  # m; |z - depth| of a depth-consistent pixel (with min_expected_px > 0 only)
++
++    def __post_init__(self) -> None:
++        if self.min_expected_px < 0:
++            raise ValueError(f"min_expected_px must be >= 0, got {self.min_expected_px}")
++        if not self.expected_depth_tol > 0:
++            raise ValueError(f"expected_depth_tol must be > 0, got {self.expected_depth_tol}")
+ 
+ 
+ def sample_object_points(points: np.ndarray, n: int) -> np.ndarray:
+@@ -77,6 +95,29 @@ def visible_fraction(
+     return float((ok & ~occluded).mean())
+ 
+ 
++def consistent_pixels(
++    points: np.ndarray, T_cam2world: np.ndarray, K_depth: np.ndarray, depth: np.ndarray, params: SupportParams
++) -> int:
++    """Distinct depth pixels at which some of ``points`` (N, 3 world) is depth-consistent (module doc); 0 for none."""
++    if len(points) == 0:
++        return 0
++    T = np.asarray(T_cam2world, dtype=np.float64)
++    cam = (np.asarray(points, dtype=np.float64) - T[:3, 3]) @ T[:3, :3]  # R^T (p - t), as in visible_fraction
++    z = cam[:, 2]
++    height, width = depth.shape
++    ok = (z > 1e-6) & (z <= params.max_range)
++    if not ok.any():
++        return 0
++    cam, z = cam[ok], z[ok]
++    ui = np.floor(K_depth[0, 0] * cam[:, 0] / z + K_depth[0, 2] + 0.5).astype(int)
++    vi = np.floor(K_depth[1, 1] * cam[:, 1] / z + K_depth[1, 2] + 0.5).astype(int)
++    inside = (ui >= 0) & (ui <= width - 1) & (vi >= 0) & (vi <= height - 1)
++    ui, vi, z = ui[inside], vi[inside], z[inside]
++    d = depth[vi, ui].astype(np.float64)
++    good = np.isfinite(d) & (d > 0) & (np.abs(z - d) <= params.expected_depth_tol)
++    return int(np.unique(vi[good] * width + ui[good]).size)
++
++
+ def expected_visible_frames(
+     points: np.ndarray,
+     frames: list[int],
+@@ -87,15 +128,19 @@ def expected_visible_frames(
+ ) -> list[int]:
+     """The frames (of ``frames``, in the given order) in which the object with world ``points`` is expected visible."""
+     sample = sample_object_points(points, params.sample_points)
++    full = np.asarray(points, dtype=np.float64).reshape(-1, 3)
+     out = []
+     for f in frames:
+         if f not in poses or f not in depth_maps:
+             continue
+-        if (
+-            visible_fraction(sample, poses[f], K_depth, np.asarray(depth_maps[f]), params)
+-            >= params.min_visible_fraction
++        depth = np.asarray(depth_maps[f])
++        if visible_fraction(sample, poses[f], K_depth, depth, params) < params.min_visible_fraction:
++            continue
++        if params.min_expected_px > 0 and consistent_pixels(full, poses[f], K_depth, depth, params) < (
++            params.min_expected_px
+         ):
+-            out.append(f)
++            continue
++        out.append(f)
+     return out
+ 
+ 

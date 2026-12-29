@@ -1,0 +1,123 @@
+{
+ "scene": "27dd4da69e",
+ "checked": [
+  "obj_65",
+  "obj_71",
+  "obj_72",
+  "obj_79",
+  "obj_89",
+  "obj_90",
+  "obj_91",
+  "obj_92",
+  "obj_93",
+  "obj_94",
+  "obj_95",
+  "obj_99",
+  "obj_101",
+  "obj_113",
+  "obj_118",
+  "obj_119",
+  "obj_120",
+  "obj_121",
+  "obj_131",
+  "obj_132",
+  "obj_136",
+  "obj_140",
+  "obj_143",
+  "obj_147",
+  "obj_148",
+  "obj_150",
+  "obj_151",
+  "obj_155",
+  "obj_156",
+  "obj_163",
+  "obj_166",
+  "obj_167",
+  "obj_168",
+  "obj_169",
+  "obj_182",
+  "obj_196",
+  "obj_201",
+  "obj_203",
+  "obj_204",
+  "obj_205",
+  "obj_206",
+  "obj_207",
+  "obj_210",
+  "obj_211",
+  "obj_212",
+  "obj_213",
+  "obj_216",
+  "obj_226",
+  "obj_78",
+  "obj_221",
+  "obj_83",
+  "obj_152",
+  "obj_158",
+  "obj_128",
+  "obj_81",
+  "obj_142",
+  "obj_129",
+  "obj_218"
+ ],
+ "corrections": [
+  {
+   "thing": "obj_79",
+   "parent": "obj_75",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  },
+  {
+   "thing": "obj_140",
+   "parent": "obj_138",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  },
+  {
+   "thing": "obj_143",
+   "parent": "obj_138",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  },
+  {
+   "thing": "obj_147",
+   "parent": "obj_31",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  },
+  {
+   "thing": "obj_148",
+   "parent": "obj_31",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  },
+  {
+   "thing": "obj_150",
+   "parent": "obj_31",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  },
+  {
+   "thing": "obj_151",
+   "parent": "obj_31",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  },
+  {
+   "thing": "obj_182",
+   "parent": "obj_31",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  }
+ ],
+ "uncertain": [
+  {
+   "thing": "obj_167",
+   "reason": "agent-judged check: uncertain; the rule result is kept"
+  },
+  {
+   "thing": "obj_168",
+   "reason": "agent-judged check: uncertain; the rule result is kept"
+  }
+ ]
+}

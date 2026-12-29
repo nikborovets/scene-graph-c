@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<!-- Source of scene-graph-c-slides.pdf. Build: uv run --with pypdf python docs/slides/build_slides.py
+     The "chart:" comments are replaced by drawings made in build_slides.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Putting small objects back into a 3D scene graph</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root { --ink: #191919; --soft: #555c63; --line: #d9dee2; --panel: #f4f6f7; --accent: #0b6a5a; --miss: #a3324a; --extra: #8a5a00; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 18px/1.4 Arial, "Liberation Sans", sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+section { position: relative; width: 1280px; height: 720px; padding: 42px 50px 56px; break-after: page; overflow: hidden; }
+section:last-child { break-after: auto; }
+footer { position: absolute; left: 50px; right: 50px; bottom: 20px; display: flex; justify-content: space-between; font-size: 14px; color: var(--soft); }
+h1 { font-size: 50px; line-height: 1.12; margin: 0; letter-spacing: -.02em; }
+h2 { font-size: 32px; line-height: 1.2; margin: 0 0 24px; letter-spacing: -.01em; }
+h3 { font-size: 20px; line-height: 1.3; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+ul, ol { margin: 0; padding-left: 21px; }
+li { margin-bottom: 9px; }
+a { color: var(--accent); white-space: nowrap; }
+svg { display: block; width: 100%; height: auto; font-family: Arial, "Liberation Sans", sans-serif; }
+.note { font-size: 15px; line-height: 1.4; color: var(--soft); margin: 0; }
+.row { display: flex; gap: 32px; }
+.row > * { flex: 1; min-width: 0; }
+.plot { flex: 0 0 760px; }
+.fact b { display: block; font-size: 29px; line-height: 1.15; margin-bottom: 4px; letter-spacing: -.01em; }
+.fact { border-top: 2px solid var(--line); padding-top: 11px; margin: 0; font-size: 17px; line-height: 1.36; }
+.stack > * + * { margin-top: 22px; }
+.strip { background: var(--panel); border-radius: 8px; padding: 15px 20px; margin: 22px 0 0; }
+.key { display: flex; gap: 26px; margin: 0 0 16px; font-size: 16px; }
+.key span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; background: var(--c); }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; font-size: 15px; color: var(--soft); font-weight: 700; }
+th, td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:first-child { font-weight: 700; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 34px; margin: 0 0 26px; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; margin: 0; font-size: 17px; line-height: 1.36; }
+.steps h3::before { content: counter(s) "  "; color: var(--accent); }
+.take { counter-reset: t; list-style: none; padding: 0; margin: 0; }
+.take li { counter-increment: t; position: relative; padding: 0 0 0 62px; margin: 0 0 25px; font-size: 19px; }
+.take li::before { content: counter(t); position: absolute; left: 0; top: -4px; font-size: 46px; line-height: 1; font-weight: 700; color: var(--accent); }
+.take h3 { font-size: 25px; }
+</style>
+</head>
+<body>
+
+<section>
+  <div class="row" style="align-items: center; height: 500px; gap: 50px">
+    <div>
+      <h1>Putting small objects back into a 3D scene graph</h1>
+      <p style="font-size: 23px; margin: 24px 0 34px">Detection, 3D lifting and graph insertion from posed iPhone RGB-D (ScanNet++)</p>
+      <p style="font-size: 20px"><b>Nikolai Borovets</b><br>DTL Track D "Living Scene Graphs", subproject C<br>Talk of 16 December 2026</p>
+    </div>
+    <div style="flex: 0 0 560px"><!-- chart:toy_title --></div>
+  </div>
+  <p style="font-size: 19px; margin: 0 0 14px">A robot that has to fetch a cup must know which table or shelf the cup is on. Small objects move often, so this part of a scene graph is the first to go out of date.</p>
+  <p class="note">Public version. Drawings and plots replace all dataset images, slides 6, 13, 15 and 16 were added after the talk, and the text was revised. Notebook 17 and version 2 of the pipeline are not included.</p>
+  <footer><span>DTL Track D · Subproject C</span><span>1</span></footer>
+</section>
+
+<section>
+  <h2>The task: remove small objects from the graph, then find them again</h2>
+  <div class="row">
+    <div><h3>1. Remove</h3><p>About 25 % of the small objects are taken out of the ground-truth graph.</p><!-- chart:toy_remove --></div>
+    <div><h3>2. Detect and insert</h3><p>The pipeline gets the reduced graph and the RGB-D frames, and inserts what it finds.</p><!-- chart:toy_detect --></div>
+    <div><h3>3. Score</h3><p>Inserted nodes are compared with the removed ones, in three random rounds.</p><!-- chart:toy_score --></div>
+  </div>
+  <div class="strip row" style="gap: 40px">
+    <p style="margin: 0"><b>Found</b> means an inserted node of the same class (cup and mug count as one) with its centre within 0.25 m of the removed object, matched one-to-one.</p>
+    <p style="margin: 0"><b>False positive</b> means every other inserted node, even if it is a real object that ScanNet++ does not label. Also scored: the furniture it is attached to, and the centre error.</p>
+  </div>
+  <p class="note" style="margin-top: 14px">Invented toy graph (examples/toy_graph.json); the bottle is added here to show a false positive. This is not a pipeline result.</p>
+  <footer><span>DTL Track D · Subproject C</span><span>2</span></footer>
+</section>
+
+<section>
+  <h2>The pipeline: from masks to graph nodes</h2>
+  <ol class="steps">
+    <li><h3>Segment</h3>SAM 3, or Grounding DINO + SAM 2.1, looks for 24 object classes in every frame with a COLMAP pose.</li>
+    <li><h3>Lift</h3>Each mask becomes 3D points, using the iPhone depth and the camera pose.</li>
+    <li><h3>Fuse</h3>Detections are joined into one object across frames. It is kept only if it was detected in enough of the frames where it should be visible (the support ratio).</li>
+    <li><h3>Associate</h3>The object is matched to a remaining node of the same class nearby, or counted as new.</li>
+    <li><h3>Attach</h3>A geometric rule puts a new object <i>on</i> or <i>in</i> a piece of furniture.</li>
+    <li><h3>Insert and score</h3>For each removed object, the stage where it was lost is recorded.</li>
+  </ol>
+  <!-- chart:lifting -->
+  <p class="note" style="margin-top: 12px">Step 2 on the synthetic test scene, a box on a floor: depth, mask and pose give 3D points. No segmentation model was run here.</p>
+  <footer><span>DTL Track D · Subproject C</span><span>3</span></footer>
+</section>
+
+<section>
+  <h2>Evaluation: settings frozen before the held-out scenes were run</h2>
+  <div class="row">
+    <p class="fact"><b>3 selection scenes</b>All six tuned settings of each model were chosen here.</p>
+    <p class="fact"><b>2 held-out scenes</b>Chosen before any result, segmented blind, run once with frozen settings.</p>
+    <p class="fact"><b>45 more held-out scenes</b>5 with audited edges, partly seen before. 40 blind, with automatic, unaudited ground-truth edges. Reported separately.</p>
+  </div>
+  <div class="row" style="margin-top: 30px; gap: 44px">
+    <div>
+      <h3>Safeguards</h3>
+      <ul>
+        <li>A declared rule picked the settings: the best mean F1 over the three selection scenes, with fixed tie-breaks.</li>
+        <li>The code refuses held-out scenes without a frozen settings file. A later review found four loopholes in the check. None had been used, and they were closed.</li>
+        <li>Planned analyses were declared before they ran. Later ones are labelled post hoc.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Choices made along the way</h3>
+      <ul>
+        <li>After seeing selection results, cup and mug were scored as one class. This raised the selection F1 from 0.260 to 0.304 (SAM 3) and from 0.326 to 0.364 (Grounding DINO + SAM 2.1).</li>
+        <li>The tolerances of the on/in rule were picked from 7 variants on the selection scenes.</li>
+        <li>The selection rule was amended once, from one scene to three.</li>
+        <li>Two label names, found in the 5 later held-out scenes (one object each), were added as subtypes of book and bag.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="strip"><b>Not independent of the data:</b> the 24 classes were chosen from the label counts of all 50 scenes, held-out scenes included. <b>Changed test labels:</b> before the main run, an AI agent checked 64 automatic on/in edges of the 2 held-out scenes by eye. It agreed with 51, and the other 13 were corrected.</p>
+  <footer><span>DTL Track D · Subproject C</span><span>4</span></footer>
+</section>
+
+<section>
+  <h2>Held out, F1 drops; ground-truth masks show the ceiling</h2>
+  <div class="row">
+    <div class="plot"><!-- chart:main_result --><p class="note" style="margin-top: 8px">F1 per scene at 0.25 m, mean of three rounds. Scenes are named by the first characters of their ScanNet++ id.</p></div>
+    <div class="stack">
+      <p class="fact"><b>0.304 → 0.184</b>SAM 3: mean F1, 3 selection scenes → 2 held-out scenes</p>
+      <p class="fact"><b>0.364 → 0.163</b>Grounding DINO + SAM 2.1: the same comparison</p>
+      <p class="fact"><b>0.875–1.000</b>Ground-truth masks with the SAM 3 settings, on 4 of 5 scenes. On one held-out scene only 0.691.</p>
+      <p class="fact"><b>No winner in F1</b>The order of the two models flips between scene sets, and no difference is resolved.</p>
+    </div>
+  </div>
+  <p class="strip"><b>The ceiling is an upper bound.</b> Ground-truth masks also cover objects outside the 24 classes, which the real models are never asked for, and they never show unlabelled objects, which would count as false positives.</p>
+  <footer><span>DTL Track D · Subproject C</span><span>5</span></footer>
+</section>
+
+<section>
+  <h2>Scores stay low on all three held-out sets</h2>
+  <p class="key" style="margin-top: -10px"><span style="--c: #257de0">SAM 3</span><span style="--c: #f47230">Grounding DINO + SAM 2.1</span></p>
+  <!-- chart:three_sets -->
+  <div class="strip">
+    <p><b>On the 40 scenes the models trade recall for precision.</b> SAM 3 minus Grounding DINO + SAM 2.1: recall +0.075 [+0.020, +0.137], precision −0.091 [−0.135, −0.049], F1 −0.018 [−0.076, +0.031] (post hoc bootstrap over scenes).</p>
+    <p class="note">The models are compared at their frozen settings, not in general. Counts are pooled over three rounds (an object removed in two counts twice), so F1 differs slightly from slide 5. Lines are 95 % Wilson intervals (none drawn for the selection scenes). They ignore that objects cluster in scenes: for the 40 scenes, a bootstrap over scenes gives recall intervals about 3.5 times wider.</p>
+  </div>
+  <footer><span>DTL Track D · Subproject C</span><span>6</span></footer>
+</section>
+
+<section>
+  <h2>The two models lose objects at different stages</h2>
+  <div class="row">
+    <div class="plot"><p class="key"><span style="--c: #5b6670">no usable mask</span><span style="--c: #a3adb5">lost in fusion</span><span style="--c: #d3d9dd">lost in association</span><span style="--c: #0b6a5a">found</span></p><!-- chart:stage_loss --></div>
+    <div class="stack">
+      <p class="fact"><b>113 of 131</b>objects missed by Grounding DINO + SAM 2.1 have no usable mask above the score threshold.</p>
+      <p class="fact"><b>68 of 116</b>objects missed by SAM 3 are lost in fusion. Another 40 have no usable mask.</p>
+      <p class="fact"><b>0</b>objects are lost in lifting, on every scene.</p>
+    </div>
+  </div>
+  <p class="strip">On the 40 scenes the pattern holds: Grounding DINO + SAM 2.1 has no usable mask for 66 % of the removed objects, and SAM 3 loses 43 % in fusion and 26 % before it. If objects detected in fewer than 3 frames count as having no usable mask, the SAM 3 shares are 34 % and 35 %.</p>
+  <p class="note" style="margin-top: 14px">Numbers in the bars are counts of removed objects, pooled over three rounds. An object removed in two rounds counts twice. Segments too narrow for a number hold 1 to 4.</p>
+  <footer><span>DTL Track D · Subproject C</span><span>7</span></footer>
+</section>
+
+<section>
+  <h2>Rarely seen objects explain only part of the drop</h2>
+  <div class="row">
+    <div class="plot"><p class="key"><span style="--c: #257de0">SAM 3</span><span style="--c: #f47230">Grounding DINO + SAM 2.1</span></p><!-- chart:frames_visible --><p class="note" style="margin-top: 6px">Recall at 0.25 m, five main scenes pooled (found / removed). "0" means that the object never covers 50 depth pixels in a stored frame, not that it is invisible.</p></div>
+    <div class="stack">
+      <p class="fact"><b>≥ 33 frames</b>Every removed object of the selection scenes is visible in at least 33 frames, so the settings were tuned on well-seen objects only.</p>
+      <p class="fact"><b>55 of 105</b>removed objects on the 2 held-out scenes are visible in 25 frames or fewer. SAM 3 finds 7 of these 55, Grounding DINO + SAM 2.1 none.</p>
+      <p class="fact"><b>18 of 36</b>removed objects on one held-out scene are outside the 24 classes.</p>
+    </div>
+  </div>
+  <p class="strip"><b>Well-seen objects drop too.</b> For objects seen in more than 25 frames, recall falls from 31/63 on the selection scenes to 14/50 held out (SAM 3), and from 26/63 to 11/50 (Grounding DINO + SAM 2.1).</p>
+  <footer><span>DTL Track D · Subproject C</span><span>8</span></footer>
+</section>
+
+<section>
+  <h2>Why the scores are low: most false positives were judged to be real objects</h2>
+  <div class="row">
+    <div class="plot"><!-- chart:false_positives -->
+      <p class="note" style="margin-top: 14px">All 1,811 false positives on the 40 scenes. Shares are rounded, so they may not add up to 100 %. Post hoc audit, judged by AI agents without control items. The author checked 40 of the 767 merged items, and only whether an object is there.</p>
+      <p class="note" style="margin-top: 10px">The pipeline inserts objects of any size, but objects of 0.5 m or more are excluded from the ground truth.</p></div>
+    <div class="stack">
+      <p class="fact"><b>0.13 → 0.69 · 0.22 → 0.52</b>Precision (SAM 3 · Grounding DINO + SAM 2.1) if the small unlabelled objects counted as correct, ignoring whether the class is right</p>
+      <p class="fact"><b>42 % · 38 %</b>of the misses are outside the 24 classes</p>
+      <p class="fact"><b>36 % · 25 %</b>of the objects that are in the 24 classes and visible in at least 3 frames are found. The rest are lost mainly at the score threshold and the support ratio.</p>
+      <p class="fact"><b>≈ 0.86</b>pooled F1 with ground-truth masks and the SAM 3 settings, on the 5 main scenes and on 4 new ones (upper bound, see slide 5). With the looser Grounding DINO settings it is 0.56–0.62.</p>
+    </div>
+  </div>
+  <footer><span>DTL Track D · Subproject C</span><span>9</span></footer>
+</section>
+
+<section>
+  <h2>Other depth or poses: no detectable change in recall</h2>
+  <div class="row" style="gap: 46px">
+    <div style="flex: 0 0 640px"><!-- chart:input_swaps --><p class="note" style="margin-top: 10px">Change in recall at 0.25 m with 95 % intervals. With either depth, Grounding DINO + SAM 2.1 finds exactly the same objects, so its interval has no width. The pose intervals are wide and do not rule out losses of up to about 13 points.</p></div>
+    <div class="stack">
+      <p class="fact"><b>+1.16 cm</b>centre error with iPhone depth instead of depth rendered from the laser-scan mesh (SAM 3, held out, paired median)</p>
+      <p class="fact"><b>&lt; 0.5 cm</b>median centre shift with ARKit instead of COLMAP poses. These ARKit poses equal COLMAP on 17–49 frames per scene, so this does not show that COLMAP can be dropped.</p>
+    </div>
+  </div>
+  <footer><span>DTL Track D · Subproject C</span><span>10</span></footer>
+</section>
+
+<section>
+  <h2>What success and failure look like</h2>
+  <table>
+    <tr><th style="width: 210px">Case</th><th>What happened</th><th style="width: 250px">Where</th></tr>
+    <tr><td>Found</td><td>Both models find the kettles all 4 times they were removed.</td><td>held-out scene 9071e1</td></tr>
+    <tr><td>Stacked books</td><td>Neighbouring books merge into one object. Its support ratio (0.32–0.73) then fails SAM 3's 0.8 limit.</td><td>selection scene cc5237</td></tr>
+    <tr><td>Few views</td><td>A book visible in 4 frames merges with its neighbours, and the merged objects are dropped.</td><td>held-out scene 9071e1</td></tr>
+    <tr><td>Low score</td><td>Correct Grounding DINO masks of a backpack, a bag, a book and a speaker peak at 0.34–0.39, just under the 0.4 threshold.</td><td>held-out scene 0d2ee6</td></tr>
+    <tr><td>Wrong pose</td><td>In the two worst frames the COLMAP pose is off by about 8–11° and 25–38 cm. Masks from such frames are lifted to the wrong place.</td><td>selection scene cc5237</td></tr>
+    <tr><td>Hanging towel</td><td>The towel is found, but it hangs from a bar, and the on/in rule has no such relation.</td><td>selection scene f9f956</td></tr>
+    <tr><td>Class mix-up</td><td>For 8 removed papers, cups and pictures, SAM 3 inserted a node of another class within 0.25 m. Ignoring class, its F1 there is 0.316 instead of 0.188.</td><td>held-out scene 9071e1</td></tr>
+  </table>
+  <p class="note" style="margin-top: 18px">Described in words because the terms of use of ScanNet++ restrict sharing the data.</p>
+  <footer><span>DTL Track D · Subproject C</span><span>11</span></footer>
+</section>
+
+<section>
+  <h2>Limitations, and what to try next</h2>
+  <div class="row" style="gap: 40px">
+    <div>
+      <h3>Limitations</h3>
+      <ul>
+        <li>Five main scenes with 5–23 removed objects per round and scene. Differences of one or two objects cannot be resolved.</li>
+        <li>The removal is simulated. The objects are still in the frames, so this tests finding and placing, not real change.</li>
+        <li>The settings were tuned on well-seen objects only.</li>
+        <li>Precision depends on incomplete labels, and on only about 25 % of the objects being removed.</li>
+        <li>The on/in rule reads the ground-truth mesh of the furniture and of the objects still in the graph.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Tried after the freeze, little or no gain</h3>
+      <ul>
+        <li><b>More classes.</b> 32 more SAM 3 prompts on 12 scenes: recall 0.186 → 0.190, precision 0.175 → 0.117.</li>
+        <li><b>Visual embedding for matching.</b> It changed no result on the 2 held-out scenes.</li>
+        <li><b>Occlusion-aware support ratio.</b> It lowered the mean F1 used to choose settings, so it was not adopted.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Next</h3>
+      <ul>
+        <li>Better-calibrated scores and a different support test</li>
+        <li>The 0.5 m size limit applied to predictions too. Post hoc, precision on the 40 scenes rises from 0.133 to 0.151 and from 0.224 to 0.291.</li>
+        <li>Small objects re-annotated in a few scenes</li>
+        <li>Raw ARKit poses, and real changes between scans (3RScan)</li>
+      </ul>
+    </div>
+  </div>
+  <footer><span>DTL Track D · Subproject C</span><span>12</span></footer>
+</section>
+
+<section>
+  <h2>Conclusions</h2>
+  <ol class="take">
+    <li><h3>On 40 unseen scenes, about 1 in 4 (SAM 3) or 1 in 6 (Grounding DINO + SAM 2.1) removed objects are found.</h3>
+      Across the three held-out sets, recall is 0.138–0.237 and 0.105–0.162, and precision against the labels is 0.079–0.175 and 0.104–0.314. Neither model is shown to be better in F1.</li>
+    <li><h3>The 3D steps work well with ground-truth masks; with real masks most objects are lost.</h3>
+      Pooled F1 is about 0.86 with ground-truth masks and the SAM 3 settings, which is an upper bound (slide 5). iPhone depth costs about 1 cm. With real masks, objects are lost through the class list, the score thresholds and the support ratio. Objects found on the 40 scenes get the right furniture in 92 % and 94 % of cases (85 % and 88 % after an AI audit of the reference edges). The reference uses the same rule and mesh, so this is agreement with the rule, not relation inference from images.</li>
+    <li><h3>Incomplete labels and our size rule probably lower the measured precision.</h3>
+      On the 40 scenes, 91 % and 79 % of the false positives were judged to be real objects (post hoc, by AI agents). The judging had no control items. Of all false positives, 16 % and 22 % are real objects of 0.5 m or more, which our definition of a small object excludes but the pipeline does not filter. None of this changes recall.</li>
+  </ol>
+  <p class="strip"><b>What can be reused:</b> a controlled removal benchmark with blind scenes, frozen settings and a record of the stage at which each object is lost. Code and report: slide 16.</p>
+  <footer><span>DTL Track D · Subproject C</span><span>13</span></footer>
+</section>
+
+<section>
+  <h2>Compute and tools</h2>
+  <div class="row" style="gap: 60px">
+    <p class="fact"><b>≈ 42 A40-hours</b>of GPU time up to the talk. All pipeline runs after segmentation use the CPU only. No paid API calls.</p>
+    <div>
+      <table>
+        <tr><th style="width: 130px">A40-hours</th><th>Used for</th></tr>
+        <tr><td>9.4</td><td>main results, input checks and 5 extra scenes</td></tr>
+        <tr><td>20.8</td><td>segmentation of the 40 scenes</td></tr>
+        <tr><td>10.4</td><td>test with more classes (post hoc)</td></tr>
+        <tr><td>1.1</td><td>test with larger objects (post hoc)</td></tr>
+      </table>
+    </div>
+  </div>
+  <p style="margin-top: 44px">The author set the direction, made or approved many of the main decisions and checked samples of the results by hand. Claude Code was used as a coding agent: it wrote and ran the code and the experiments and drafted the texts. Visual verdicts in the audits were made by AI agents and are labelled as such. Details: <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/ai_usage.md">docs/ai_usage.md</a></p>
+  <footer><span>DTL Track D · Subproject C</span><span>14</span></footer>
+</section>
+
+<section>
+  <h2>Backup: how much was tuned, and is it over-tuned?</h2>
+  <div class="row" style="gap: 40px">
+    <div style="flex: 0 0 590px">
+      <h3>Six settings per model</h3>
+      <table style="font-size: 16px">
+        <tr><th>Setting</th><th>Tried: SAM 3</th><th>Tried: Gr. DINO</th><th>Frozen</th></tr>
+        <tr><td>Score threshold</td><td>0.5–0.9</td><td>0.2–0.6</td><td>0.7 / 0.4</td></tr>
+        <tr><td>Nested-mask removal</td><td>3 options</td><td>3 options</td><td>off / off</td></tr>
+        <tr><td>Fusion overlap</td><td>0.1, 0.25</td><td>0.1, 0.25</td><td>0.1 / 0.1</td></tr>
+        <tr><td>Support ratio</td><td>0.3–0.8</td><td>0.1–0.5</td><td>0.8 / 0.2</td></tr>
+        <tr><td>Minimum detections</td><td>3, 4, 6, 8</td><td>2, 3, 4, 6</td><td>3 / 3</td></tr>
+        <tr><td>Association distance, m</td><td>0.15, 0.25</td><td>0.15, 0.25</td><td>0.25 / 0.15</td></tr>
+      </table>
+      <p style="margin: 14px 0 10px; font-size: 16px">The final grids had 1,440 and 1,200 combinations, scored on 3 scenes with 63 removed objects. SAM 3's support ratio and minimum detections sit on the edge of their grids.</p>
+      <p style="margin: 0 0 10px; font-size: 16px">Other choices were also made on these scenes (slide 4). Many fusion, support and cleaning parameters were never varied on real masks.</p>
+      <p class="note" style="font-size: 14px">Tried values are those of the final grid. Fusion overlap and association distance had only two values each.</p>
+    </div>
+    <div style="font-size: 17px">
+      <h3>Over-tuned? Possibly in part</h3>
+      <ul>
+        <li><b>The selection score is optimistic.</b> On 20 scenes that no threshold variation had touched, mean scene F1 is 0.145 (SAM 3) and 0.183 (Grounding DINO + SAM 2.1), against 0.304 and 0.364 on the selection scenes. Harder scenes and overfitting may both contribute; we cannot separate them.</li>
+        <li><b>Two of the 20 scenes have no removed object</b> and count as 0. Without them the means are about 0.16 and 0.20.</li>
+        <li><b>Re-tuning the two main thresholds would not close the gap.</b> In a post hoc sweep on these 20 scenes the best setting gains 0.030 and 0.018. The frozen settings rank 12th of 16 and 4th of 15 there, against 1st and 2nd on the development scenes (the 3 selection scenes and 20 others).</li>
+        <li><b>SAM 3's best setting is unstable.</b> It changed in each of three tuning rounds, in which the code also changed. Grounding DINO's stayed the same.</li>
+        <li id="cross-validation"><b>Leave one scene out:</b> settings chosen on two selection scenes give mean F1 0.219 (SAM 3) and 0.259 (Grounding DINO + SAM 2.1) on the third; the frozen ones, chosen with it, 0.304 and 0.364 (post hoc).</li>
+      </ul>
+      <p class="note" style="font-size: 14px">The edges of the 20 scenes are not audited. The ranks are descriptive, without intervals; by pooled F1 they are 5th and 3rd.</p>
+    </div>
+  </div>
+  <footer><span>DTL Track D · Subproject C</span><span>15</span></footer>
+</section>
+
+<section>
+  <h2>References and links</h2>
+  <div class="row" style="gap: 60px">
+    <div>
+      <h3>This project</h3>
+      <p>Code, report and notebooks:<br><a href="https://github.com/nikborovets/scene-graph-c">github.com/nikborovets/scene-graph-c</a></p>
+      <p>Report: <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/report.md">docs/report.md</a></p>
+      <p style="margin-bottom: 26px">Programme: DTL, Track D "Living Scene Graphs"</p>
+      <h3>Data</h3>
+      <p>Yeshwanth, Liu, Nießner, Dai. <i>ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes.</i> ICCV 2023. <a href="https://arxiv.org/abs/2308.11417">arXiv 2308.11417</a></p>
+      <p>Used for non-commercial research under its terms of use. These slides show no ScanNet++ image, depth map or mesh.</p>
+    </div>
+    <div>
+      <h3>Models</h3>
+      <p><i>SAM 3: Segment Anything with Concepts.</i> ICLR 2026. <a href="https://arxiv.org/abs/2511.16719">arXiv 2511.16719</a>. SAM Materials (Meta), used under the SAM License.</p>
+      <p><i>Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection.</i> ECCV 2024. <a href="https://arxiv.org/abs/2303.05499">arXiv 2303.05499</a></p>
+      <p style="margin-bottom: 26px"><i>SAM 2: Segment Anything in Images and Videos.</i> ICLR 2025. <a href="https://arxiv.org/abs/2408.00714">arXiv 2408.00714</a>. Version 2.1 was used.</p>
+      <h3>Where the numbers come from</h3>
+      <p>All results are in the report: protocol and tuning §3, main results §4.1–4.3, depth and poses §4.5 and §4.8, more held-out scenes §4.9–4.10, audit §4.11, threshold sweep §4.12, more classes §4.13, leave-one-scene-out check §3, failure cases §5.</p>
+    </div>
+  </div>
+  <footer><span>DTL Track D · Subproject C</span><span>16</span></footer>
+</section>
+
+</body>
+</html>

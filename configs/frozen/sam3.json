@@ -1,0 +1,199 @@
+{
+ "frozen": "2026-12-14, by the pre-declared three-scene rule (D-6), v5 final round; before any evaluation run",
+ "code_revision": "47c98b4",
+ "vocabulary_sha1": "7ef956062aae3c09792db33d6a63a17f5fef07ca",
+ "config": {
+  "benchmark": {
+   "size_edges": [
+    0.0010222937894161527,
+    0.005636487689822932
+   ],
+   "fraction": 0.25,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "taus": [
+    0.1,
+    0.25,
+    0.5
+   ],
+   "duplicate_gate": 0.25
+  },
+  "segmenter": "sam3",
+  "depth_source": "iphone",
+  "depth_offset": 0,
+  "cleaning": {
+   "max_range": 4.0,
+   "flying_rel": 0.05,
+   "erode": true,
+   "min_erode_px": 4,
+   "mad_k": 2.5,
+   "mad_floor": 0.01,
+   "min_points": 3
+  },
+  "fusion_mode": "greedy",
+  "fusion": {
+   "fuse_overlap": 0.1,
+   "fuse_dist": 0.15,
+   "k": 3,
+   "overlap_voxel": 0.02,
+   "keep_voxel": 0.01,
+   "match_radius": 0.03,
+   "reject_mode": "points",
+   "reject_dist": 0.05,
+   "reject_frac": 0.5,
+   "reject_min": 0.1,
+   "reject_k": 3.0,
+   "cc_cell": 0.03,
+   "box_percentile": 2.0,
+   "box_min_views": 1,
+   "merge_overlap": 0.25,
+   "merge_iou": 0.0,
+   "merge_max_shared_frames": 1
+  },
+  "gate": 0.25,
+  "synonyms": {},
+  "relation": {
+   "bin_m": 0.01,
+   "min_up_count": 250,
+   "min_top_count": 60,
+   "merge_planes_m": 0.03,
+   "min_footprint_overlap": 0.5,
+   "max_gap_m": 0.05,
+   "plane_tolerance_m": 0.05,
+   "max_stack_gap_m": 0.5,
+   "floor_contact_m": 0.03,
+   "floor_shrink": 0.1,
+   "support_contact_m": 0.03,
+   "object_clip_pct": 5.0
+  },
+  "frames_policy_eval": "all",
+  "frames_policy_infer": "all",
+  "segdet": {
+   "min_score": 0.7,
+   "same_class_nms_iou": 0.5,
+   "cross_class_nms_iou": 0.7,
+   "min_mask_px": 20,
+   "containment_keep": "off",
+   "containment_frac": 0.8,
+   "class_merges": [
+    [
+     "mug",
+     "cup"
+    ]
+   ]
+  },
+  "support": {
+   "min_support": 0.8,
+   "min_visible_fraction": 0.5,
+   "occlusion_margin": 0.1,
+   "max_range": 4.0,
+   "border_px": 4,
+   "sample_points": 64
+  }
+ },
+ "chosen_cell": {
+  "segdet.min_score": 0.7,
+  "segdet.containment_keep": "off",
+  "fusion.fuse_overlap": 0.1,
+  "support.min_support": 0.8,
+  "fusion.k": 3,
+  "gate": 0.25
+ },
+ "rule": "score per cell and scene = mean over seeds 0,1,2 of class-aware F1 at tau 0.25 m (recall over all removed things). Pick the highest mean of the three per-scene scores; among cells within 0.01 of the best mean take the one with the smallest maximum over scenes of (scene's best score in the grid - cell's score); remaining ties -> earlier cell in the declared axis order. This is the LAST tuning round: NO extension. A chosen value on a grid edge is reported as a limitation and kept. frames_policy_eval all; frames_policy_infer all for the grid, then pose_flag vs all at the chosen cell by the same rule. Declared grid order: min_score, containment_keep (off, larger, higher_score), fuse_overlap, min_support, k, gate.",
+ "scenes": [
+  "cc5237fd77",
+  "acd95847c5",
+  "f9f95681fd"
+ ],
+ "final_run_ids": {
+  "cc5237fd77": "cc5237fd77_sam3_iphone_d6dcbbcf",
+  "acd95847c5": "acd95847c5_sam3_iphone_d6dcbbcf",
+  "f9f95681fd": "f9f95681fd_sam3_iphone_d6dcbbcf"
+ },
+ "segmentation": {
+  "cc5237fd77": {
+   "seg_dir": "/outputs/seg/sam3/cc5237fd77",
+   "config_name": "sam3",
+   "stored_threshold": {
+    "score_threshold": 0.05
+   },
+   "complete": true,
+   "n_frames": 583,
+   "manifest_sha1": "2116f976e8eb5397152a9f8a91b29595f7ab2db4",
+   "revision": "58292040c25b-dirty-a9bc7ff6e0b2"
+  },
+  "acd95847c5": {
+   "seg_dir": "/outputs/seg/sam3/acd95847c5",
+   "config_name": "sam3",
+   "stored_threshold": {
+    "score_threshold": 0.05
+   },
+   "complete": true,
+   "n_frames": 1029,
+   "manifest_sha1": "c946c86b19681274ac8ebcfb1d07e78443635496",
+   "revision": "58292040c25b-dirty-a9bc7ff6e0b2"
+  },
+  "f9f95681fd": {
+   "seg_dir": "/outputs/seg/sam3/f9f95681fd",
+   "config_name": "sam3",
+   "stored_threshold": {
+    "score_threshold": 0.05
+   },
+   "complete": true,
+   "n_frames": 726,
+   "manifest_sha1": "04c9cd746aca00afdbd4255f6ed979d03aed464d",
+   "revision": "58292040c25b-dirty-a9bc7ff6e0b2"
+  }
+ },
+ "grid_files": [
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.5_higher_score/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.5_larger/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.5_off/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.6_higher_score/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.6_larger/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.6_off/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.7_higher_score/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.7_larger/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.7_off/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.8_higher_score/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.8_larger/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.8_off/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.9_higher_score/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.9_larger/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_acd_0.9_off/runs/acd95847c5_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.5_higher_score/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.5_larger/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.5_off/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.6_higher_score/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.6_larger/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.6_off/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.7_higher_score/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.7_larger/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.7_off/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.8_higher_score/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.8_larger/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.8_off/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.9_higher_score/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.9_larger/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_cc5_0.9_off/runs/cc5237fd77_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.5_higher_score/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.5_larger/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.5_off/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.6_higher_score/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.6_larger/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.6_off/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.7_higher_score/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.7_larger/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.7_off/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.8_higher_score/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.8_larger/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.8_off/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.9_higher_score/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.9_larger/runs/f9f95681fd_grid_g.json",
+  "/outputs/v5_scratch/r4/o_g_sam3_f9f_0.9_off/runs/f9f95681fd_grid_g.json"
+ ],
+ "note": "candidate, not frozen; chosen cell by the three-scene rule (R4)"
+}

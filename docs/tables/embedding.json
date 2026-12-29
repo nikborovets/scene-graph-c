@@ -1,0 +1,1824 @@
+{
+ "e1": {
+  "sam3": {
+   "scenes": [
+    "cc5237fd77",
+    "acd95847c5",
+    "f9f95681fd"
+   ],
+   "cells": [
+    {
+     "index": 0,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": -1
+     },
+     "f1_per_scene": [
+      0.29776021080368903,
+      0.3800186741363212,
+      0.2332907620263942
+     ],
+     "mean": 0.3036898823221348,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.21666666666666667,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 12.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 4.0,
+       "run": "cc5237fd77_sam3_iphone_d6dcbbcf"
+      },
+      {
+       "precision": 0.3611111111111111,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 6.0,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 0.0,
+       "run": "acd95847c5_sam3_iphone_d6dcbbcf"
+      },
+      {
+       "precision": 0.1414141414141414,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 20.0,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_sam3_iphone_d6dcbbcf"
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": 0.6
+     },
+     "f1_per_scene": [
+      0.29776021080368903,
+      0.3800186741363212,
+      0.2332907620263942
+     ],
+     "mean": 0.3036898823221348,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.21666666666666667,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 12.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 4.0,
+       "run": "cc5237fd77_sam3_iphone_1b328e06"
+      },
+      {
+       "precision": 0.3611111111111111,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 6.0,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 0.0,
+       "run": "acd95847c5_sam3_iphone_1b328e06"
+      },
+      {
+       "precision": 0.1414141414141414,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 20.0,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_sam3_iphone_1b328e06"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": 0.7
+     },
+     "f1_per_scene": [
+      0.29776021080368903,
+      0.3800186741363212,
+      0.2332907620263942
+     ],
+     "mean": 0.3036898823221348,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.21666666666666667,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 12.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 4.0,
+       "run": "cc5237fd77_sam3_iphone_ec9712f5"
+      },
+      {
+       "precision": 0.3611111111111111,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 6.0,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 0.0,
+       "run": "acd95847c5_sam3_iphone_ec9712f5"
+      },
+      {
+       "precision": 0.1414141414141414,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 20.0,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_sam3_iphone_ec9712f5"
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": 0.8
+     },
+     "f1_per_scene": [
+      0.28453227931488806,
+      0.351993620414673,
+      0.2332907620263942
+     ],
+     "mean": 0.2899388872519851,
+     "worst_shortfall": 0.028025053721648152,
+     "per_scene": [
+      {
+       "precision": 0.20324074074074075,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 13.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 5.0,
+       "run": "cc5237fd77_sam3_iphone_c13d1964"
+      },
+      {
+       "precision": 0.31142191142191145,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 7.666666666666667,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 1.6666666666666667,
+       "run": "acd95847c5_sam3_iphone_c13d1964"
+      },
+      {
+       "precision": 0.1414141414141414,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 20.0,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_sam3_iphone_c13d1964"
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": 0.85
+     },
+     "f1_per_scene": [
+      0.2692307692307692,
+      0.34057971014492755,
+      0.2253968253968254
+     ],
+     "mean": 0.27840243492417405,
+     "worst_shortfall": 0.03943896399139363,
+     "per_scene": [
+      {
+       "precision": 0.18782249742002066,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 14.333333333333334,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 6.333333333333333,
+       "run": "cc5237fd77_sam3_iphone_d0b6c4f4"
+      },
+      {
+       "precision": 0.29437229437229434,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 8.333333333333334,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 2.3333333333333335,
+       "run": "acd95847c5_sam3_iphone_d0b6c4f4"
+      },
+      {
+       "precision": 0.1356521739130435,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 21.0,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 1.0,
+       "run": "f9f95681fd_sam3_iphone_d0b6c4f4"
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": 0.9
+     },
+     "f1_per_scene": [
+      0.26256410256410256,
+      0.3358178053830228,
+      0.2153318502039303
+     ],
+     "mean": 0.2712379193836852,
+     "worst_shortfall": 0.04420086875329837,
+     "per_scene": [
+      {
+       "precision": 0.1812865497076023,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 15.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 7.0,
+       "run": "cc5237fd77_sam3_iphone_fc34f922"
+      },
+      {
+       "precision": 0.28679653679653677,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 8.666666666666666,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 2.6666666666666665,
+       "run": "acd95847c5_sam3_iphone_fc34f922"
+      },
+      {
+       "precision": 0.12844254510921177,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 22.333333333333332,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 2.3333333333333335,
+       "run": "f9f95681fd_sam3_iphone_fc34f922"
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": -1
+     },
+     "f1_per_scene": [
+      0.29776021080368903,
+      0.3800186741363212,
+      0.2332907620263942
+     ],
+     "mean": 0.3036898823221348,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.21666666666666667,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 12.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 4.0,
+       "run": "cc5237fd77_sam3_iphone_f3dac511"
+      },
+      {
+       "precision": 0.3611111111111111,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 6.0,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 0.0,
+       "run": "acd95847c5_sam3_iphone_f3dac511"
+      },
+      {
+       "precision": 0.1414141414141414,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 20.0,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_sam3_iphone_f3dac511"
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": 0.6
+     },
+     "f1_per_scene": [
+      0.29776021080368903,
+      0.3800186741363212,
+      0.2332907620263942
+     ],
+     "mean": 0.3036898823221348,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.21666666666666667,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 12.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 4.0,
+       "run": "cc5237fd77_sam3_iphone_25b52545"
+      },
+      {
+       "precision": 0.3611111111111111,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 6.0,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 0.0,
+       "run": "acd95847c5_sam3_iphone_25b52545"
+      },
+      {
+       "precision": 0.1414141414141414,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 20.0,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_sam3_iphone_25b52545"
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": 0.7
+     },
+     "f1_per_scene": [
+      0.29776021080368903,
+      0.3800186741363212,
+      0.2332907620263942
+     ],
+     "mean": 0.3036898823221348,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.21666666666666667,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 12.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 4.0,
+       "run": "cc5237fd77_sam3_iphone_c0a7fde0"
+      },
+      {
+       "precision": 0.3611111111111111,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 6.0,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 0.0,
+       "run": "acd95847c5_sam3_iphone_c0a7fde0"
+      },
+      {
+       "precision": 0.1414141414141414,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 20.0,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_sam3_iphone_c0a7fde0"
+      }
+     ]
+    },
+    {
+     "index": 9,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": 0.8
+     },
+     "f1_per_scene": [
+      0.28453227931488806,
+      0.351993620414673,
+      0.2332907620263942
+     ],
+     "mean": 0.2899388872519851,
+     "worst_shortfall": 0.028025053721648152,
+     "per_scene": [
+      {
+       "precision": 0.20324074074074075,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 13.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 5.0,
+       "run": "cc5237fd77_sam3_iphone_dc4f5251"
+      },
+      {
+       "precision": 0.31142191142191145,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 7.666666666666667,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 1.6666666666666667,
+       "run": "acd95847c5_sam3_iphone_dc4f5251"
+      },
+      {
+       "precision": 0.1414141414141414,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 20.0,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_sam3_iphone_dc4f5251"
+      }
+     ]
+    },
+    {
+     "index": 10,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": 0.85
+     },
+     "f1_per_scene": [
+      0.2692307692307692,
+      0.34057971014492755,
+      0.2253968253968254
+     ],
+     "mean": 0.27840243492417405,
+     "worst_shortfall": 0.03943896399139363,
+     "per_scene": [
+      {
+       "precision": 0.18782249742002066,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 14.333333333333334,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 6.333333333333333,
+       "run": "cc5237fd77_sam3_iphone_b7903333"
+      },
+      {
+       "precision": 0.29437229437229434,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 8.333333333333334,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 2.3333333333333335,
+       "run": "acd95847c5_sam3_iphone_b7903333"
+      },
+      {
+       "precision": 0.1356521739130435,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 21.0,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 1.0,
+       "run": "f9f95681fd_sam3_iphone_b7903333"
+      }
+     ]
+    },
+    {
+     "index": 11,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": 0.9
+     },
+     "f1_per_scene": [
+      0.26256410256410256,
+      0.3358178053830228,
+      0.2153318502039303
+     ],
+     "mean": 0.2712379193836852,
+     "worst_shortfall": 0.04420086875329837,
+     "per_scene": [
+      {
+       "precision": 0.1812865497076023,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 15.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 7.0,
+       "run": "cc5237fd77_sam3_iphone_83c52aed"
+      },
+      {
+       "precision": 0.28679653679653677,
+       "recall": 0.4074074074074074,
+       "tp": 3.6666666666666665,
+       "fp": 8.666666666666666,
+       "fn": 5.333333333333333,
+       "fp_duplicate": 2.6666666666666665,
+       "run": "acd95847c5_sam3_iphone_83c52aed"
+      },
+      {
+       "precision": 0.12844254510921177,
+       "recall": 0.6666666666666666,
+       "tp": 3.3333333333333335,
+       "fp": 22.333333333333332,
+       "fn": 1.6666666666666667,
+       "fp_duplicate": 2.3333333333333335,
+       "run": "f9f95681fd_sam3_iphone_83c52aed"
+      }
+     ]
+    }
+   ],
+   "top_mean": 0.3036898823221348,
+   "pick": {
+    "index": 0,
+    "settings": {
+     "embedding.weight": 0,
+     "embedding.min_cos": -1
+    },
+    "f1_per_scene": [
+     0.29776021080368903,
+     0.3800186741363212,
+     0.2332907620263942
+    ],
+    "mean": 0.3036898823221348,
+    "worst_shortfall": 0.0,
+    "per_scene": [
+     {
+      "precision": 0.21666666666666667,
+      "recall": 0.4761904761904762,
+      "tp": 3.3333333333333335,
+      "fp": 12.0,
+      "fn": 3.6666666666666665,
+      "fp_duplicate": 4.0,
+      "run": "cc5237fd77_sam3_iphone_d6dcbbcf"
+     },
+     {
+      "precision": 0.3611111111111111,
+      "recall": 0.4074074074074074,
+      "tp": 3.6666666666666665,
+      "fp": 6.0,
+      "fn": 5.333333333333333,
+      "fp_duplicate": 0.0,
+      "run": "acd95847c5_sam3_iphone_d6dcbbcf"
+     },
+     {
+      "precision": 0.1414141414141414,
+      "recall": 0.6666666666666666,
+      "tp": 3.3333333333333335,
+      "fp": 20.0,
+      "fn": 1.6666666666666667,
+      "fp_duplicate": 0.0,
+      "run": "f9f95681fd_sam3_iphone_d6dcbbcf"
+     }
+    ]
+   },
+   "picked_is_baseline": true,
+   "run_in_e2": {
+    "index": 1,
+    "settings": {
+     "embedding.weight": 0,
+     "embedding.min_cos": 0.6
+    },
+    "f1_per_scene": [
+     0.29776021080368903,
+     0.3800186741363212,
+     0.2332907620263942
+    ],
+    "mean": 0.3036898823221348,
+    "worst_shortfall": 0.0,
+    "per_scene": [
+     {
+      "precision": 0.21666666666666667,
+      "recall": 0.4761904761904762,
+      "tp": 3.3333333333333335,
+      "fp": 12.0,
+      "fn": 3.6666666666666665,
+      "fp_duplicate": 4.0,
+      "run": "cc5237fd77_sam3_iphone_1b328e06"
+     },
+     {
+      "precision": 0.3611111111111111,
+      "recall": 0.4074074074074074,
+      "tp": 3.6666666666666665,
+      "fp": 6.0,
+      "fn": 5.333333333333333,
+      "fp_duplicate": 0.0,
+      "run": "acd95847c5_sam3_iphone_1b328e06"
+     },
+     {
+      "precision": 0.1414141414141414,
+      "recall": 0.6666666666666666,
+      "tp": 3.3333333333333335,
+      "fp": 20.0,
+      "fn": 1.6666666666666667,
+      "fp_duplicate": 0.0,
+      "run": "f9f95681fd_sam3_iphone_1b328e06"
+     }
+    ]
+   }
+  },
+  "gdino_sam2": {
+   "scenes": [
+    "cc5237fd77",
+    "acd95847c5",
+    "f9f95681fd"
+   ],
+   "cells": [
+    {
+     "index": 0,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": -1
+     },
+     "f1_per_scene": [
+      0.4981684981684982,
+      0.4412338034629056,
+      0.15250544662309368
+     ],
+     "mean": 0.36396924941816583,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.5238095238095238,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 3.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_3c2bf3a5"
+      },
+      {
+       "precision": 0.4398148148148148,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 5.0,
+       "fn": 5.0,
+       "fp_duplicate": 1.0,
+       "run": "acd95847c5_gdino_sam2_iphone_3c2bf3a5"
+      },
+      {
+       "precision": 0.10683760683760683,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 11.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_3c2bf3a5"
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": 0.6
+     },
+     "f1_per_scene": [
+      0.4981684981684982,
+      0.4412338034629056,
+      0.15250544662309368
+     ],
+     "mean": 0.36396924941816583,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.5238095238095238,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 3.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_61d1bcb0"
+      },
+      {
+       "precision": 0.4398148148148148,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 5.0,
+       "fn": 5.0,
+       "fp_duplicate": 1.0,
+       "run": "acd95847c5_gdino_sam2_iphone_61d1bcb0"
+      },
+      {
+       "precision": 0.10683760683760683,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 11.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_61d1bcb0"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": 0.7
+     },
+     "f1_per_scene": [
+      0.4981684981684982,
+      0.4412338034629056,
+      0.15250544662309368
+     ],
+     "mean": 0.36396924941816583,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.5238095238095238,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 3.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_08ec3825"
+      },
+      {
+       "precision": 0.4398148148148148,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 5.0,
+       "fn": 5.0,
+       "fp_duplicate": 1.0,
+       "run": "acd95847c5_gdino_sam2_iphone_08ec3825"
+      },
+      {
+       "precision": 0.10683760683760683,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 11.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_08ec3825"
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": 0.8
+     },
+     "f1_per_scene": [
+      0.4981684981684982,
+      0.4412338034629056,
+      0.15250544662309368
+     ],
+     "mean": 0.36396924941816583,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.5238095238095238,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 3.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_7ded99ff"
+      },
+      {
+       "precision": 0.4398148148148148,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 5.0,
+       "fn": 5.0,
+       "fp_duplicate": 1.0,
+       "run": "acd95847c5_gdino_sam2_iphone_7ded99ff"
+      },
+      {
+       "precision": 0.10683760683760683,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 11.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_7ded99ff"
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": 0.85
+     },
+     "f1_per_scene": [
+      0.46349206349206346,
+      0.4412338034629056,
+      0.15250544662309368
+     ],
+     "mean": 0.3524104378593542,
+     "worst_shortfall": 0.03467643467643472,
+     "per_scene": [
+      {
+       "precision": 0.4523809523809524,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 4.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 1.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_bfb4fd20"
+      },
+      {
+       "precision": 0.4398148148148148,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 5.0,
+       "fn": 5.0,
+       "fp_duplicate": 1.0,
+       "run": "acd95847c5_gdino_sam2_iphone_bfb4fd20"
+      },
+      {
+       "precision": 0.10683760683760683,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 11.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_bfb4fd20"
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "settings": {
+      "embedding.weight": 0,
+      "embedding.min_cos": 0.9
+     },
+     "f1_per_scene": [
+      0.46349206349206346,
+      0.38095238095238093,
+      0.1442495126705653
+     ],
+     "mean": 0.32956465237166993,
+     "worst_shortfall": 0.06028142251052465,
+     "per_scene": [
+      {
+       "precision": 0.4523809523809524,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 4.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 1.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_cb1cda1f"
+      },
+      {
+       "precision": 0.3333333333333333,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 8.0,
+       "fn": 5.0,
+       "fp_duplicate": 4.0,
+       "run": "acd95847c5_gdino_sam2_iphone_cb1cda1f"
+      },
+      {
+       "precision": 0.0989010989010989,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 12.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 1.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_cb1cda1f"
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": -1
+     },
+     "f1_per_scene": [
+      0.4981684981684982,
+      0.4412338034629056,
+      0.15250544662309368
+     ],
+     "mean": 0.36396924941816583,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.5238095238095238,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 3.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_8569262f"
+      },
+      {
+       "precision": 0.4398148148148148,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 5.0,
+       "fn": 5.0,
+       "fp_duplicate": 1.0,
+       "run": "acd95847c5_gdino_sam2_iphone_8569262f"
+      },
+      {
+       "precision": 0.10683760683760683,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 11.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_8569262f"
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": 0.6
+     },
+     "f1_per_scene": [
+      0.4981684981684982,
+      0.4412338034629056,
+      0.15250544662309368
+     ],
+     "mean": 0.36396924941816583,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.5238095238095238,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 3.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_825c75f1"
+      },
+      {
+       "precision": 0.4398148148148148,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 5.0,
+       "fn": 5.0,
+       "fp_duplicate": 1.0,
+       "run": "acd95847c5_gdino_sam2_iphone_825c75f1"
+      },
+      {
+       "precision": 0.10683760683760683,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 11.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_825c75f1"
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": 0.7
+     },
+     "f1_per_scene": [
+      0.4981684981684982,
+      0.4412338034629056,
+      0.15250544662309368
+     ],
+     "mean": 0.36396924941816583,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.5238095238095238,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 3.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_7f7833d1"
+      },
+      {
+       "precision": 0.4398148148148148,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 5.0,
+       "fn": 5.0,
+       "fp_duplicate": 1.0,
+       "run": "acd95847c5_gdino_sam2_iphone_7f7833d1"
+      },
+      {
+       "precision": 0.10683760683760683,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 11.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_7f7833d1"
+      }
+     ]
+    },
+    {
+     "index": 9,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": 0.8
+     },
+     "f1_per_scene": [
+      0.4981684981684982,
+      0.4412338034629056,
+      0.15250544662309368
+     ],
+     "mean": 0.36396924941816583,
+     "worst_shortfall": 0.0,
+     "per_scene": [
+      {
+       "precision": 0.5238095238095238,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 3.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_88dce1f9"
+      },
+      {
+       "precision": 0.4398148148148148,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 5.0,
+       "fn": 5.0,
+       "fp_duplicate": 1.0,
+       "run": "acd95847c5_gdino_sam2_iphone_88dce1f9"
+      },
+      {
+       "precision": 0.10683760683760683,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 11.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_88dce1f9"
+      }
+     ]
+    },
+    {
+     "index": 10,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": 0.85
+     },
+     "f1_per_scene": [
+      0.46349206349206346,
+      0.4412338034629056,
+      0.15250544662309368
+     ],
+     "mean": 0.3524104378593542,
+     "worst_shortfall": 0.03467643467643472,
+     "per_scene": [
+      {
+       "precision": 0.4523809523809524,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 4.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 1.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_52489fd8"
+      },
+      {
+       "precision": 0.4398148148148148,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 5.0,
+       "fn": 5.0,
+       "fp_duplicate": 1.0,
+       "run": "acd95847c5_gdino_sam2_iphone_52489fd8"
+      },
+      {
+       "precision": 0.10683760683760683,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 11.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 0.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_52489fd8"
+      }
+     ]
+    },
+    {
+     "index": 11,
+     "settings": {
+      "embedding.weight": 1,
+      "embedding.min_cos": 0.9
+     },
+     "f1_per_scene": [
+      0.46349206349206346,
+      0.38095238095238093,
+      0.1442495126705653
+     ],
+     "mean": 0.32956465237166993,
+     "worst_shortfall": 0.06028142251052465,
+     "per_scene": [
+      {
+       "precision": 0.4523809523809524,
+       "recall": 0.4761904761904762,
+       "tp": 3.3333333333333335,
+       "fp": 4.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 1.0,
+       "run": "cc5237fd77_gdino_sam2_iphone_eedd0027"
+      },
+      {
+       "precision": 0.3333333333333333,
+       "recall": 0.4444444444444444,
+       "tp": 4.0,
+       "fp": 8.0,
+       "fn": 5.0,
+       "fp_duplicate": 4.0,
+       "run": "acd95847c5_gdino_sam2_iphone_eedd0027"
+      },
+      {
+       "precision": 0.0989010989010989,
+       "recall": 0.26666666666666666,
+       "tp": 1.3333333333333333,
+       "fp": 12.0,
+       "fn": 3.6666666666666665,
+       "fp_duplicate": 1.0,
+       "run": "f9f95681fd_gdino_sam2_iphone_eedd0027"
+      }
+     ]
+    }
+   ],
+   "top_mean": 0.36396924941816583,
+   "pick": {
+    "index": 0,
+    "settings": {
+     "embedding.weight": 0,
+     "embedding.min_cos": -1
+    },
+    "f1_per_scene": [
+     0.4981684981684982,
+     0.4412338034629056,
+     0.15250544662309368
+    ],
+    "mean": 0.36396924941816583,
+    "worst_shortfall": 0.0,
+    "per_scene": [
+     {
+      "precision": 0.5238095238095238,
+      "recall": 0.4761904761904762,
+      "tp": 3.3333333333333335,
+      "fp": 3.0,
+      "fn": 3.6666666666666665,
+      "fp_duplicate": 0.0,
+      "run": "cc5237fd77_gdino_sam2_iphone_3c2bf3a5"
+     },
+     {
+      "precision": 0.4398148148148148,
+      "recall": 0.4444444444444444,
+      "tp": 4.0,
+      "fp": 5.0,
+      "fn": 5.0,
+      "fp_duplicate": 1.0,
+      "run": "acd95847c5_gdino_sam2_iphone_3c2bf3a5"
+     },
+     {
+      "precision": 0.10683760683760683,
+      "recall": 0.26666666666666666,
+      "tp": 1.3333333333333333,
+      "fp": 11.0,
+      "fn": 3.6666666666666665,
+      "fp_duplicate": 0.0,
+      "run": "f9f95681fd_gdino_sam2_iphone_3c2bf3a5"
+     }
+    ]
+   },
+   "picked_is_baseline": true,
+   "run_in_e2": {
+    "index": 1,
+    "settings": {
+     "embedding.weight": 0,
+     "embedding.min_cos": 0.6
+    },
+    "f1_per_scene": [
+     0.4981684981684982,
+     0.4412338034629056,
+     0.15250544662309368
+    ],
+    "mean": 0.36396924941816583,
+    "worst_shortfall": 0.0,
+    "per_scene": [
+     {
+      "precision": 0.5238095238095238,
+      "recall": 0.4761904761904762,
+      "tp": 3.3333333333333335,
+      "fp": 3.0,
+      "fn": 3.6666666666666665,
+      "fp_duplicate": 0.0,
+      "run": "cc5237fd77_gdino_sam2_iphone_61d1bcb0"
+     },
+     {
+      "precision": 0.4398148148148148,
+      "recall": 0.4444444444444444,
+      "tp": 4.0,
+      "fp": 5.0,
+      "fn": 5.0,
+      "fp_duplicate": 1.0,
+      "run": "acd95847c5_gdino_sam2_iphone_61d1bcb0"
+     },
+     {
+      "precision": 0.10683760683760683,
+      "recall": 0.26666666666666666,
+      "tp": 1.3333333333333333,
+      "fp": 11.0,
+      "fn": 3.6666666666666665,
+      "fp_duplicate": 0.0,
+      "run": "f9f95681fd_gdino_sam2_iphone_61d1bcb0"
+     }
+    ]
+   }
+  }
+ },
+ "e2": {
+  "sam3": {
+   "variant_hash": "3297d592",
+   "scenes": {
+    "cc5237fd77": {
+     "main": {
+      "run": "cc5237fd77_sam3_iphone_d6dcbbcf",
+      "f1": 0.29776021080368903,
+      "precision": 0.21666666666666667,
+      "recall": 0.4761904761904762,
+      "recall_in_vocab": 0.4761904761904762,
+      "centroid_median": 0.07605381262760043,
+      "anchor_over_removed": 0.4761904761904762,
+      "anchor_over_tp": 1.0,
+      "tp": 10,
+      "fp": 36,
+      "fn": 11,
+      "precision_ci95": [
+       0.12260774618580751,
+       0.35573965839189464
+      ],
+      "recall_ci95": [
+       0.28343712296762946,
+       0.6763078209973324
+      ],
+      "recall_in_vocab_ci95": [
+       0.28343712296762946,
+       0.6763078209973324
+      ],
+      "tp_in_vocab": 10,
+      "n_removed_in_vocab": 21,
+      "dup": 12,
+      "n_in_vocab": 21,
+      "n_removed": 21
+     },
+     "main_association_losses": 1,
+     "main_wrong_class_fps_near_other_class_node": 5
+    },
+    "acd95847c5": {
+     "main": {
+      "run": "acd95847c5_sam3_iphone_d6dcbbcf",
+      "f1": 0.3800186741363212,
+      "precision": 0.3611111111111111,
+      "recall": 0.4074074074074074,
+      "recall_in_vocab": 0.503968253968254,
+      "centroid_median": 0.04067190213196579,
+      "anchor_over_removed": 0.4074074074074074,
+      "anchor_over_tp": 1.0,
+      "tp": 11,
+      "fp": 18,
+      "fn": 16,
+      "precision_ci95": [
+       0.22687795730867344,
+       0.5599777379071503
+      ],
+      "recall_ci95": [
+       0.24514513372857344,
+       0.5927361694463591
+      ],
+      "recall_in_vocab_ci95": [
+       0.32369217900266756,
+       0.7165628770323705
+      ],
+      "tp_in_vocab": 11,
+      "n_removed_in_vocab": 21,
+      "dup": 0,
+      "n_in_vocab": 21,
+      "n_removed": 27
+     },
+     "main_association_losses": 1,
+     "main_wrong_class_fps_near_other_class_node": 2
+    },
+    "f9f95681fd": {
+     "main": {
+      "run": "f9f95681fd_sam3_iphone_d6dcbbcf",
+      "f1": 0.2332907620263942,
+      "precision": 0.1414141414141414,
+      "recall": 0.6666666666666666,
+      "recall_in_vocab": 1.0,
+      "centroid_median": 0.017898576060058437,
+      "anchor_over_removed": 0.4666666666666666,
+      "anchor_over_tp": 0.75,
+      "tp": 10,
+      "fp": 60,
+      "fn": 5,
+      "precision_ci95": [
+       0.07948856360443703,
+       0.24338634701505113
+      ],
+      "recall_ci95": [
+       0.41713125151212976,
+       0.8482389930530876
+      ],
+      "recall_in_vocab_ci95": [
+       0.7224598312333834,
+       1.0
+      ],
+      "tp_in_vocab": 10,
+      "n_removed_in_vocab": 10,
+      "dup": 0,
+      "n_in_vocab": 10,
+      "n_removed": 15
+     },
+     "main_association_losses": 0,
+     "main_wrong_class_fps_near_other_class_node": 3
+    },
+    "0d2ee665be": {
+     "main": {
+      "run": "0d2ee665be_sam3_iphone_d6dcbbcf",
+      "f1": 0.18070409982174687,
+      "precision": 0.14155844155844155,
+      "recall": 0.25,
+      "recall_in_vocab": 0.4904761904761905,
+      "centroid_median": 0.03156670931349307,
+      "anchor_over_removed": 0.13888888888888887,
+      "anchor_over_tp": 0.5555555555555555,
+      "tp": 9,
+      "fp": 54,
+      "fn": 27,
+      "precision_ci95": [
+       0.07701861407975047,
+       0.24974795045491055
+      ],
+      "recall_ci95": [
+       0.13750323839225387,
+       0.41070767683203424
+      ],
+      "recall_in_vocab_ci95": [
+       0.2903070395897999,
+       0.7096929604102
+      ],
+      "tp_in_vocab": 9,
+      "n_removed_in_vocab": 18,
+      "dup": 3,
+      "n_in_vocab": 18,
+      "n_removed": 36
+     },
+     "main_association_losses": 2,
+     "main_wrong_class_fps_near_other_class_node": 5,
+     "variant": {
+      "run": "0d2ee665be_sam3_iphone_3297d592",
+      "f1": 0.18070409982174687,
+      "precision": 0.14155844155844155,
+      "recall": 0.25,
+      "recall_in_vocab": 0.4904761904761905,
+      "centroid_median": 0.03156670931349307,
+      "anchor_over_removed": 0.13888888888888887,
+      "anchor_over_tp": 0.5555555555555555,
+      "tp": 9,
+      "fp": 54,
+      "fn": 27,
+      "precision_ci95": [
+       0.07701861407975047,
+       0.24974795045491055
+      ],
+      "recall_ci95": [
+       0.13750323839225387,
+       0.41070767683203424
+      ],
+      "recall_in_vocab_ci95": [
+       0.2903070395897999,
+       0.7096929604102
+      ],
+      "tp_in_vocab": 9,
+      "n_removed_in_vocab": 18,
+      "dup": 3,
+      "n_in_vocab": 18,
+      "n_removed": 36
+     },
+     "variant_association_losses": 2,
+     "outcomes": {
+      "changes": [],
+      "pairs": {
+       "n_pairs_allowed": 27,
+       "n_pairs_allowed_embedded": 27,
+       "n_pairs_vetoed": 0
+      },
+      "cos_same_instance": {
+       "n": 27,
+       "min": 0.9242,
+       "p10": 0.92904,
+       "median": 0.9606,
+       "max": 0.9749
+      },
+      "cos_other_instance": {
+       "n": 0
+      },
+      "pairs_without_embedding": 0
+     }
+    },
+    "9071e139d9": {
+     "main": {
+      "run": "9071e139d9_sam3_iphone_d6dcbbcf",
+      "f1": 0.18773448773448773,
+      "precision": 0.20462922010909626,
+      "recall": 0.17391304347826086,
+      "recall_in_vocab": 0.19576719576719573,
+      "centroid_median": 0.06666775177944423,
+      "anchor_over_removed": 0.17391304347826086,
+      "anchor_over_tp": 1.0,
+      "tp": 12,
+      "fp": 45,
+      "fn": 57,
+      "precision_ci95": [
+       0.12474426566891902,
+       0.33286368678466527
+      ],
+      "recall_ci95": [
+       0.10238268593034995,
+       0.27983846242443633
+      ],
+      "recall_in_vocab_ci95": [
+       0.11828389736858964,
+       0.3178204609181701
+      ],
+      "tp_in_vocab": 12,
+      "n_removed_in_vocab": 60,
+      "dup": 2,
+      "n_in_vocab": 60,
+      "n_removed": 69
+     },
+     "main_association_losses": 4,
+     "main_wrong_class_fps_near_other_class_node": 11,
+     "variant": {
+      "run": "9071e139d9_sam3_iphone_3297d592",
+      "f1": 0.18773448773448773,
+      "precision": 0.20462922010909626,
+      "recall": 0.17391304347826086,
+      "recall_in_vocab": 0.19576719576719573,
+      "centroid_median": 0.06666775177944423,
+      "anchor_over_removed": 0.17391304347826086,
+      "anchor_over_tp": 1.0,
+      "tp": 12,
+      "fp": 45,
+      "fn": 57,
+      "precision_ci95": [
+       0.12474426566891902,
+       0.33286368678466527
+      ],
+      "recall_ci95": [
+       0.10238268593034995,
+       0.27983846242443633
+      ],
+      "recall_in_vocab_ci95": [
+       0.11828389736858964,
+       0.3178204609181701
+      ],
+      "tp_in_vocab": 12,
+      "n_removed_in_vocab": 60,
+      "dup": 2,
+      "n_in_vocab": 60,
+      "n_removed": 69
+     },
+     "variant_association_losses": 4,
+     "outcomes": {
+      "changes": [],
+      "pairs": {
+       "n_pairs_allowed": 96,
+       "n_pairs_allowed_embedded": 96,
+       "n_pairs_vetoed": 0
+      },
+      "cos_same_instance": {
+       "n": 54,
+       "min": 0.9297,
+       "p10": 0.93165,
+       "median": 0.9745,
+       "max": 0.9927
+      },
+      "cos_other_instance": {
+       "n": 42,
+       "min": 0.8898,
+       "p10": 0.9078,
+       "median": 0.9421999999999999,
+       "max": 0.9727
+      },
+      "pairs_without_embedding": 0
+     }
+    },
+    "evaluation_pooled": {
+     "main": {
+      "tp": 21,
+      "fp": 99,
+      "dup": 5,
+      "n_removed": 105
+     },
+     "variant": {
+      "tp": 21,
+      "fp": 99,
+      "dup": 5,
+      "n_removed": 105
+     },
+     "h4": "refuted",
+     "recall_main": 0.2,
+     "recall_variant": 0.2
+    }
+   }
+  },
+  "gdino_sam2": {
+   "variant_hash": "f97007e4",
+   "scenes": {
+    "cc5237fd77": {
+     "main": {
+      "run": "cc5237fd77_gdino_sam2_iphone_3c2bf3a5",
+      "f1": 0.4981684981684982,
+      "precision": 0.5238095238095238,
+      "recall": 0.4761904761904762,
+      "recall_in_vocab": 0.4761904761904762,
+      "centroid_median": 0.058640585816785405,
+      "anchor_over_removed": 0.4761904761904762,
+      "anchor_over_tp": 1.0,
+      "tp": 10,
+      "fp": 9,
+      "fn": 11,
+      "precision_ci95": [
+       0.31707482511825114,
+       0.7267049451255145
+      ],
+      "recall_ci95": [
+       0.28343712296762946,
+       0.6763078209973324
+      ],
+      "recall_in_vocab_ci95": [
+       0.28343712296762946,
+       0.6763078209973324
+      ],
+      "tp_in_vocab": 10,
+      "n_removed_in_vocab": 21,
+      "dup": 0,
+      "n_in_vocab": 21,
+      "n_removed": 21
+     },
+     "main_association_losses": 0,
+     "main_wrong_class_fps_near_other_class_node": 0
+    },
+    "acd95847c5": {
+     "main": {
+      "run": "acd95847c5_gdino_sam2_iphone_3c2bf3a5",
+      "f1": 0.4412338034629056,
+      "precision": 0.4398148148148148,
+      "recall": 0.4444444444444444,
+      "recall_in_vocab": 0.5654761904761905,
+      "centroid_median": 0.03314536179454339,
+      "anchor_over_removed": 0.4444444444444444,
+      "anchor_over_tp": 1.0,
+      "tp": 12,
+      "fp": 15,
+      "fn": 15,
+      "precision_ci95": [
+       0.2758559767007283,
+       0.6268728052042312
+      ],
+      "recall_ci95": [
+       0.2758559767007283,
+       0.6268728052042312
+      ],
+      "recall_in_vocab_ci95": [
+       0.3654621629703244,
+       0.7553030051347894
+      ],
+      "tp_in_vocab": 12,
+      "n_removed_in_vocab": 21,
+      "dup": 3,
+      "n_in_vocab": 21,
+      "n_removed": 27
+     },
+     "main_association_losses": 0,
+     "main_wrong_class_fps_near_other_class_node": 0
+    },
+    "f9f95681fd": {
+     "main": {
+      "run": "f9f95681fd_gdino_sam2_iphone_3c2bf3a5",
+      "f1": 0.15250544662309368,
+      "precision": 0.10683760683760683,
+      "recall": 0.26666666666666666,
+      "recall_in_vocab": 0.4166666666666667,
+      "centroid_median": 0.012650140893967132,
+      "anchor_over_removed": 0.26666666666666666,
+      "anchor_over_tp": 1.0,
+      "tp": 4,
+      "fp": 33,
+      "fn": 11,
+      "precision_ci95": [
+       0.04285120520506268,
+       0.24708846415167163
+      ],
+      "recall_ci95": [
+       0.1089727610318281,
+       0.5195088965768675
+      ],
+      "recall_in_vocab_ci95": [
+       0.16817758120350967,
+       0.6873304525498135
+      ],
+      "tp_in_vocab": 4,
+      "n_removed_in_vocab": 10,
+      "dup": 0,
+      "n_in_vocab": 10,
+      "n_removed": 15
+     },
+     "main_association_losses": 1,
+     "main_wrong_class_fps_near_other_class_node": 6
+    },
+    "0d2ee665be": {
+     "main": {
+      "run": "0d2ee665be_gdino_sam2_iphone_3c2bf3a5",
+      "f1": 0.22556390977443608,
+      "precision": 0.2698412698412698,
+      "recall": 0.19444444444444442,
+      "recall_in_vocab": 0.3761904761904762,
+      "centroid_median": 0.03195630996842807,
+      "anchor_over_removed": 0.19444444444444442,
+      "anchor_over_tp": 1.0,
+      "tp": 7,
+      "fp": 18,
+      "fn": 29,
+      "precision_ci95": [
+       0.1428367383738157,
+       0.47576971896558296
+      ],
+      "recall_ci95": [
+       0.09752972019453349,
+       0.350283620635152
+      ],
+      "recall_in_vocab_ci95": [
+       0.20304991926931162,
+       0.6138133141934384
+      ],
+      "tp_in_vocab": 7,
+      "n_removed_in_vocab": 18,
+      "dup": 0,
+      "n_in_vocab": 18,
+      "n_removed": 36
+     },
+     "main_association_losses": 0,
+     "main_wrong_class_fps_near_other_class_node": 0,
+     "variant": {
+      "run": "0d2ee665be_gdino_sam2_iphone_f97007e4",
+      "f1": 0.22556390977443608,
+      "precision": 0.2698412698412698,
+      "recall": 0.19444444444444442,
+      "recall_in_vocab": 0.3761904761904762,
+      "centroid_median": 0.03195630996842807,
+      "anchor_over_removed": 0.19444444444444442,
+      "anchor_over_tp": 1.0,
+      "tp": 7,
+      "fp": 18,
+      "fn": 29,
+      "precision_ci95": [
+       0.1428367383738157,
+       0.47576971896558296
+      ],
+      "recall_ci95": [
+       0.09752972019453349,
+       0.350283620635152
+      ],
+      "recall_in_vocab_ci95": [
+       0.20304991926931162,
+       0.6138133141934384
+      ],
+      "tp_in_vocab": 7,
+      "n_removed_in_vocab": 18,
+      "dup": 0,
+      "n_in_vocab": 18,
+      "n_removed": 36
+     },
+     "variant_association_losses": 0,
+     "outcomes": {
+      "changes": [],
+      "pairs": {
+       "n_pairs_allowed": 11,
+       "n_pairs_allowed_embedded": 11,
+       "n_pairs_vetoed": 0
+      },
+      "cos_same_instance": {
+       "n": 11,
+       "min": 0.9503,
+       "p10": 0.9503,
+       "median": 0.9587,
+       "max": 0.9821
+      },
+      "cos_other_instance": {
+       "n": 0
+      },
+      "pairs_without_embedding": 0
+     }
+    },
+    "9071e139d9": {
+     "main": {
+      "run": "9071e139d9_gdino_sam2_iphone_3c2bf3a5",
+      "f1": 0.100664767331434,
+      "precision": 0.38888888888888884,
+      "recall": 0.057971014492753624,
+      "recall_in_vocab": 0.06613756613756613,
+      "centroid_median": 0.010136777350830198,
+      "anchor_over_removed": 0.057971014492753624,
+      "anchor_over_tp": 1.0,
+      "tp": 4,
+      "fp": 6,
+      "fn": 65,
+      "precision_ci95": [
+       0.16817758120350967,
+       0.6873304525498135
+      ],
+      "recall_ci95": [
+       0.022772020303367495,
+       0.13979442524423166
+      ],
+      "recall_in_vocab_ci95": [
+       0.02622827414319792,
+       0.15925579893767722
+      ],
+      "tp_in_vocab": 4,
+      "n_removed_in_vocab": 60,
+      "dup": 0,
+      "n_in_vocab": 60,
+      "n_removed": 69
+     },
+     "main_association_losses": 0,
+     "main_wrong_class_fps_near_other_class_node": 0,
+     "variant": {
+      "run": "9071e139d9_gdino_sam2_iphone_f97007e4",
+      "f1": 0.100664767331434,
+      "precision": 0.38888888888888884,
+      "recall": 0.057971014492753624,
+      "recall_in_vocab": 0.06613756613756613,
+      "centroid_median": 0.010136777350830198,
+      "anchor_over_removed": 0.057971014492753624,
+      "anchor_over_tp": 1.0,
+      "tp": 4,
+      "fp": 6,
+      "fn": 65,
+      "precision_ci95": [
+       0.16817758120350967,
+       0.6873304525498135
+      ],
+      "recall_ci95": [
+       0.022772020303367495,
+       0.13979442524423166
+      ],
+      "recall_in_vocab_ci95": [
+       0.02622827414319792,
+       0.15925579893767722
+      ],
+      "tp_in_vocab": 4,
+      "n_removed_in_vocab": 60,
+      "dup": 0,
+      "n_in_vocab": 60,
+      "n_removed": 69
+     },
+     "variant_association_losses": 0,
+     "outcomes": {
+      "changes": [],
+      "pairs": {
+       "n_pairs_allowed": 9,
+       "n_pairs_allowed_embedded": 9,
+       "n_pairs_vetoed": 0
+      },
+      "cos_same_instance": {
+       "n": 4,
+       "min": 0.9216,
+       "p10": 0.9216,
+       "median": 0.9216,
+       "max": 0.9508
+      },
+      "cos_other_instance": {
+       "n": 5,
+       "min": 0.9294,
+       "p10": 0.9294,
+       "median": 0.9294,
+       "max": 0.9652
+      },
+      "pairs_without_embedding": 0
+     }
+    },
+    "evaluation_pooled": {
+     "main": {
+      "tp": 11,
+      "fp": 24,
+      "dup": 0,
+      "n_removed": 105
+     },
+     "variant": {
+      "tp": 11,
+      "fp": 24,
+      "dup": 0,
+      "n_removed": 105
+     },
+     "h4": "not testable on these scenes (duplicates)",
+     "recall_main": 0.10476190476190476,
+     "recall_variant": 0.10476190476190476
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1946 @@
+{
+ "1_best_detection_scores": [
+  {
+   "claim": "best stored detection score per removed thing, sam3, 9071e139d9 (iou05_px50 = notebook 07 definition)",
+   "value": {
+    "removed_in_vocab_union_over_seeds": {
+     "per_class": {
+      "book": {
+       "iou05": {
+        "n_things": 13,
+        "n_without_detection": 1,
+        "max": 0.859375,
+        "median": 0.79296875,
+        "n_at_least_0.7": 10
+       },
+       "iou05_px50": {
+        "n_things": 13,
+        "n_without_detection": 4,
+        "max": 0.859375,
+        "median": 0.7109375,
+        "n_at_least_0.7": 7
+       },
+       "overlap": {
+        "n_things": 13,
+        "n_without_detection": 0,
+        "max": 0.859375,
+        "median": 0.8203125,
+        "n_at_least_0.7": 13
+       },
+       "median_frames_visible_50px": 7.0
+      },
+      "cup": {
+       "iou05": {
+        "n_things": 9,
+        "n_without_detection": 0,
+        "max": 0.9296875,
+        "median": 0.8984375,
+        "n_at_least_0.7": 9
+       },
+       "iou05_px50": {
+        "n_things": 9,
+        "n_without_detection": 3,
+        "max": 0.9296875,
+        "median": 0.828125,
+        "n_at_least_0.7": 5
+       },
+       "overlap": {
+        "n_things": 9,
+        "n_without_detection": 0,
+        "max": 0.9296875,
+        "median": 0.90625,
+        "n_at_least_0.7": 9
+       },
+       "median_frames_visible_50px": 2.0
+      },
+      "kettle": {
+       "iou05": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.98046875,
+        "median": 0.978515625,
+        "n_at_least_0.7": 2
+       },
+       "iou05_px50": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.98046875,
+        "median": 0.978515625,
+        "n_at_least_0.7": 2
+       },
+       "overlap": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.98046875,
+        "median": 0.978515625,
+        "n_at_least_0.7": 2
+       },
+       "median_frames_visible_50px": 249.5
+      },
+      "paper": {
+       "iou05": {
+        "n_things": 19,
+        "n_without_detection": 1,
+        "max": 0.8828125,
+        "median": 0.61328125,
+        "n_at_least_0.7": 7
+       },
+       "iou05_px50": {
+        "n_things": 19,
+        "n_without_detection": 7,
+        "max": 0.8828125,
+        "median": 0.275390625,
+        "n_at_least_0.7": 5
+       },
+       "overlap": {
+        "n_things": 19,
+        "n_without_detection": 0,
+        "max": 0.8828125,
+        "median": 0.71875,
+        "n_at_least_0.7": 10
+       },
+       "median_frames_visible_50px": 6.0
+      },
+      "picture": {
+       "iou05": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.15625,
+        "median": 0.1533203125,
+        "n_at_least_0.7": 0
+       },
+       "iou05_px50": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.15625,
+        "median": 0.1533203125,
+        "n_at_least_0.7": 0
+       },
+       "overlap": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.15625,
+        "median": 0.1533203125,
+        "n_at_least_0.7": 0
+       },
+       "median_frames_visible_50px": 40.0
+      }
+     },
+     "overall": {
+      "iou05": {
+       "n_things": 45,
+       "n_without_detection": 2,
+       "max": 0.98046875,
+       "median": 0.765625,
+       "n_at_least_0.7": 28
+      },
+      "iou05_px50": {
+       "n_things": 45,
+       "n_without_detection": 14,
+       "max": 0.98046875,
+       "median": 0.62890625,
+       "n_at_least_0.7": 19
+      },
+      "overlap": {
+       "n_things": 45,
+       "n_without_detection": 0,
+       "max": 0.98046875,
+       "median": 0.8046875,
+       "n_at_least_0.7": 34
+      }
+     }
+    },
+    "all_gt_things_in_vocab": {
+     "per_class": {
+      "book": {
+       "iou05": {
+        "n_things": 22,
+        "n_without_detection": 1,
+        "max": 0.859375,
+        "median": 0.763671875,
+        "n_at_least_0.7": 18
+       },
+       "iou05_px50": {
+        "n_things": 22,
+        "n_without_detection": 10,
+        "max": 0.859375,
+        "median": 0.69921875,
+        "n_at_least_0.7": 10
+       },
+       "overlap": {
+        "n_things": 22,
+        "n_without_detection": 0,
+        "max": 0.859375,
+        "median": 0.80078125,
+        "n_at_least_0.7": 21
+       },
+       "median_frames_visible_50px": 5.0
+      },
+      "cup": {
+       "iou05": {
+        "n_things": 18,
+        "n_without_detection": 0,
+        "max": 0.94140625,
+        "median": 0.904296875,
+        "n_at_least_0.7": 18
+       },
+       "iou05_px50": {
+        "n_things": 18,
+        "n_without_detection": 5,
+        "max": 0.9296875,
+        "median": 0.841796875,
+        "n_at_least_0.7": 12
+       },
+       "overlap": {
+        "n_things": 18,
+        "n_without_detection": 0,
+        "max": 0.94140625,
+        "median": 0.91015625,
+        "n_at_least_0.7": 18
+       },
+       "median_frames_visible_50px": 2.0
+      },
+      "kettle": {
+       "iou05": {
+        "n_things": 3,
+        "n_without_detection": 0,
+        "max": 0.98046875,
+        "median": 0.9765625,
+        "n_at_least_0.7": 3
+       },
+       "iou05_px50": {
+        "n_things": 3,
+        "n_without_detection": 0,
+        "max": 0.98046875,
+        "median": 0.9765625,
+        "n_at_least_0.7": 3
+       },
+       "overlap": {
+        "n_things": 3,
+        "n_without_detection": 0,
+        "max": 0.98046875,
+        "median": 0.9765625,
+        "n_at_least_0.7": 3
+       },
+       "median_frames_visible_50px": 255.0
+      },
+      "paper": {
+       "iou05": {
+        "n_things": 32,
+        "n_without_detection": 1,
+        "max": 0.8828125,
+        "median": 0.6796875,
+        "n_at_least_0.7": 14
+       },
+       "iou05_px50": {
+        "n_things": 32,
+        "n_without_detection": 11,
+        "max": 0.8828125,
+        "median": 0.4794921875,
+        "n_at_least_0.7": 12
+       },
+       "overlap": {
+        "n_things": 32,
+        "n_without_detection": 0,
+        "max": 0.8828125,
+        "median": 0.734375,
+        "n_at_least_0.7": 19
+       },
+       "median_frames_visible_50px": 9.5
+      },
+      "picture": {
+       "iou05": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.15625,
+        "median": 0.1533203125,
+        "n_at_least_0.7": 0
+       },
+       "iou05_px50": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.15625,
+        "median": 0.1533203125,
+        "n_at_least_0.7": 0
+       },
+       "overlap": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.15625,
+        "median": 0.1533203125,
+        "n_at_least_0.7": 0
+       },
+       "median_frames_visible_50px": 40.0
+      }
+     },
+     "overall": {
+      "iou05": {
+       "n_things": 77,
+       "n_without_detection": 2,
+       "max": 0.98046875,
+       "median": 0.7734375,
+       "n_at_least_0.7": 53
+      },
+      "iou05_px50": {
+       "n_things": 77,
+       "n_without_detection": 26,
+       "max": 0.98046875,
+       "median": 0.69921875,
+       "n_at_least_0.7": 37
+      },
+      "overlap": {
+       "n_things": 77,
+       "n_without_detection": 0,
+       "max": 0.98046875,
+       "median": 0.8046875,
+       "n_at_least_0.7": 61
+      }
+     }
+    },
+    "per_removed_thing": {
+     "obj_2": {
+      "class": "paper",
+      "iou05": 0.64453125,
+      "iou05_px50": 0.275390625,
+      "overlap": 0.8046875,
+      "frames_visible_50px": 9
+     },
+     "obj_5": {
+      "class": "paper",
+      "iou05": 0.7578125,
+      "iou05_px50": null,
+      "overlap": 0.7578125,
+      "frames_visible_50px": 0
+     },
+     "obj_6": {
+      "class": "paper",
+      "iou05": 0.81640625,
+      "iou05_px50": null,
+      "overlap": 0.81640625,
+      "frames_visible_50px": 0
+     },
+     "obj_13": {
+      "class": "paper",
+      "iou05": 0.515625,
+      "iou05_px50": 0.275390625,
+      "overlap": 0.515625,
+      "frames_visible_50px": 3
+     },
+     "obj_14": {
+      "class": "paper",
+      "iou05": 0.8046875,
+      "iou05_px50": 0.7890625,
+      "overlap": 0.8046875,
+      "frames_visible_50px": 6
+     },
+     "obj_15": {
+      "class": "paper",
+      "iou05": 0.5625,
+      "iou05_px50": null,
+      "overlap": 0.57421875,
+      "frames_visible_50px": 3
+     },
+     "obj_16": {
+      "class": "paper",
+      "iou05": 0.49609375,
+      "iou05_px50": null,
+      "overlap": 0.59765625,
+      "frames_visible_50px": 0
+     },
+     "obj_18": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": 0.58203125,
+      "frames_visible_50px": 0
+     },
+     "obj_20": {
+      "class": "paper",
+      "iou05": 0.314453125,
+      "iou05_px50": 0.314453125,
+      "overlap": 0.61328125,
+      "frames_visible_50px": 16
+     },
+     "obj_21": {
+      "class": "paper",
+      "iou05": 0.330078125,
+      "iou05_px50": null,
+      "overlap": 0.61328125,
+      "frames_visible_50px": 4
+     },
+     "obj_22": {
+      "class": "paper",
+      "iou05": 0.4921875,
+      "iou05_px50": 0.4921875,
+      "overlap": 0.71875,
+      "frames_visible_50px": 36
+     },
+     "obj_23": {
+      "class": "paper",
+      "iou05": 0.50390625,
+      "iou05_px50": 0.466796875,
+      "overlap": 0.64453125,
+      "frames_visible_50px": 19
+     },
+     "obj_25": {
+      "class": "picture",
+      "iou05": 0.15625,
+      "iou05_px50": 0.15625,
+      "overlap": 0.15625,
+      "frames_visible_50px": 39
+     },
+     "obj_27": {
+      "class": "cup",
+      "iou05": 0.87890625,
+      "iou05_px50": null,
+      "overlap": 0.90625,
+      "frames_visible_50px": 0
+     },
+     "obj_28": {
+      "class": "cup",
+      "iou05": 0.8984375,
+      "iou05_px50": null,
+      "overlap": 0.91796875,
+      "frames_visible_50px": 0
+     },
+     "obj_30": {
+      "class": "cup",
+      "iou05": 0.91796875,
+      "iou05_px50": null,
+      "overlap": 0.91796875,
+      "frames_visible_50px": 0
+     },
+     "obj_31": {
+      "class": "cup",
+      "iou05": 0.84375,
+      "iou05_px50": 0.828125,
+      "overlap": 0.890625,
+      "frames_visible_50px": 8
+     },
+     "obj_33": {
+      "class": "cup",
+      "iou05": 0.87890625,
+      "iou05_px50": 0.83984375,
+      "overlap": 0.87890625,
+      "frames_visible_50px": 1
+     },
+     "obj_34": {
+      "class": "cup",
+      "iou05": 0.9296875,
+      "iou05_px50": 0.9296875,
+      "overlap": 0.9296875,
+      "frames_visible_50px": 17
+     },
+     "obj_37": {
+      "class": "paper",
+      "iou05": 0.61328125,
+      "iou05_px50": null,
+      "overlap": 0.61328125,
+      "frames_visible_50px": 0
+     },
+     "obj_38": {
+      "class": "picture",
+      "iou05": 0.150390625,
+      "iou05_px50": 0.150390625,
+      "overlap": 0.150390625,
+      "frames_visible_50px": 41
+     },
+     "obj_40": {
+      "class": "paper",
+      "iou05": 0.69921875,
+      "iou05_px50": 0.69921875,
+      "overlap": 0.71875,
+      "frames_visible_50px": 25
+     },
+     "obj_41": {
+      "class": "paper",
+      "iou05": 0.8828125,
+      "iou05_px50": 0.8828125,
+      "overlap": 0.8828125,
+      "frames_visible_50px": 39
+     },
+     "obj_45": {
+      "class": "paper",
+      "iou05": 0.75,
+      "iou05_px50": 0.75,
+      "overlap": 0.75,
+      "frames_visible_50px": 54
+     },
+     "obj_46": {
+      "class": "paper",
+      "iou05": 0.77734375,
+      "iou05_px50": 0.76171875,
+      "overlap": 0.77734375,
+      "frames_visible_50px": 9
+     },
+     "obj_49": {
+      "class": "paper",
+      "iou05": 0.451171875,
+      "iou05_px50": 0.259765625,
+      "overlap": 0.68359375,
+      "frames_visible_50px": 4
+     },
+     "obj_96": {
+      "class": "book",
+      "iou05": 0.671875,
+      "iou05_px50": null,
+      "overlap": 0.7734375,
+      "frames_visible_50px": 0
+     },
+     "obj_98": {
+      "class": "book",
+      "iou05": 0.69921875,
+      "iou05_px50": 0.69921875,
+      "overlap": 0.8203125,
+      "frames_visible_50px": 7
+     },
+     "obj_99": {
+      "class": "book",
+      "iou05": 0.80078125,
+      "iou05_px50": null,
+      "overlap": 0.80078125,
+      "frames_visible_50px": 0
+     },
+     "obj_100": {
+      "class": "book",
+      "iou05": 0.7734375,
+      "iou05_px50": 0.7109375,
+      "overlap": 0.80078125,
+      "frames_visible_50px": 4
+     },
+     "obj_101": {
+      "class": "book",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": 0.8203125,
+      "frames_visible_50px": 0
+     },
+     "obj_102": {
+      "class": "book",
+      "iou05": 0.8046875,
+      "iou05_px50": 0.7578125,
+      "overlap": 0.8203125,
+      "frames_visible_50px": 26
+     },
+     "obj_103": {
+      "class": "book",
+      "iou05": 0.84375,
+      "iou05_px50": 0.83203125,
+      "overlap": 0.84375,
+      "frames_visible_50px": 6
+     },
+     "obj_105": {
+      "class": "book",
+      "iou05": 0.80078125,
+      "iou05_px50": 0.77734375,
+      "overlap": 0.80078125,
+      "frames_visible_50px": 8
+     },
+     "obj_106": {
+      "class": "book",
+      "iou05": 0.79296875,
+      "iou05_px50": 0.75390625,
+      "overlap": 0.80078125,
+      "frames_visible_50px": 10
+     },
+     "obj_107": {
+      "class": "book",
+      "iou05": 0.80078125,
+      "iou05_px50": 0.796875,
+      "overlap": 0.8359375,
+      "frames_visible_50px": 15
+     },
+     "obj_112": {
+      "class": "book",
+      "iou05": 0.859375,
+      "iou05_px50": 0.859375,
+      "overlap": 0.859375,
+      "frames_visible_50px": 29
+     },
+     "obj_114": {
+      "class": "book",
+      "iou05": 0.734375,
+      "iou05_px50": 0.69921875,
+      "overlap": 0.734375,
+      "frames_visible_50px": 8
+     },
+     "obj_118": {
+      "class": "paper",
+      "iou05": 0.7578125,
+      "iou05_px50": 0.7578125,
+      "overlap": 0.84375,
+      "frames_visible_50px": 64
+     },
+     "obj_127": {
+      "class": "kettle",
+      "iou05": 0.98046875,
+      "iou05_px50": 0.98046875,
+      "overlap": 0.98046875,
+      "frames_visible_50px": 255
+     },
+     "obj_129": {
+      "class": "kettle",
+      "iou05": 0.9765625,
+      "iou05_px50": 0.9765625,
+      "overlap": 0.9765625,
+      "frames_visible_50px": 244
+     },
+     "obj_161": {
+      "class": "book",
+      "iou05": 0.765625,
+      "iou05_px50": null,
+      "overlap": 0.84375,
+      "frames_visible_50px": 0
+     },
+     "obj_168": {
+      "class": "cup",
+      "iou05": 0.9140625,
+      "iou05_px50": 0.9140625,
+      "overlap": 0.9140625,
+      "frames_visible_50px": 12
+     },
+     "obj_169": {
+      "class": "cup",
+      "iou05": 0.90625,
+      "iou05_px50": 0.90625,
+      "overlap": 0.90625,
+      "frames_visible_50px": 5
+     },
+     "obj_173": {
+      "class": "cup",
+      "iou05": 0.765625,
+      "iou05_px50": 0.62890625,
+      "overlap": 0.8046875,
+      "frames_visible_50px": 2
+     }
+    }
+   },
+   "method": "per GT thing: max over all stored frames of the score of any detection whose (merged) class equals the thing's vocabulary class and whose mask, downsampled to 256x192, has IoU >= 0.5 with the GT mask of the thing (id map == thing id) in that frame; 'iou05_px50' = the same counting only frames with >= 50 GT pixels; 'overlap' = any shared pixel. Things without such a detection count as 0 in max/median (n_without_detection counts them). Removed things = union over the three seeds, in vocabulary; 'all_gt_things_in_vocab' = every GT thing of a vocabulary class.",
+   "files": [
+    "/outputs/gt_graphs/9071e139d9.json",
+    "/outputs/runs/9071e139d9_sam3_iphone_d6dcbbcf/removal/0/removed.json",
+    "/outputs/runs/9071e139d9_sam3_iphone_d6dcbbcf/removal/1/removed.json",
+    "/outputs/runs/9071e139d9_sam3_iphone_d6dcbbcf/removal/2/removed.json",
+    "/outputs/seg/sam3/9071e139d9",
+    "/outputs/visibility/9071e139d9_ids_depthres.npz"
+   ]
+  },
+  {
+   "claim": "best stored detection score per removed thing, gdino_sam2, 9071e139d9 (iou05_px50 = notebook 07 definition)",
+   "value": {
+    "removed_in_vocab_union_over_seeds": {
+     "per_class": {
+      "book": {
+       "iou05": {
+        "n_things": 13,
+        "n_without_detection": 3,
+        "max": 0.20526520907878876,
+        "median": 0.132843017578125,
+        "n_at_least_0.7": 0
+       },
+       "iou05_px50": {
+        "n_things": 13,
+        "n_without_detection": 6,
+        "max": 0.20526520907878876,
+        "median": 0.099306620657444,
+        "n_at_least_0.7": 0
+       },
+       "overlap": {
+        "n_things": 13,
+        "n_without_detection": 0,
+        "max": 0.2813125550746918,
+        "median": 0.2813125550746918,
+        "n_at_least_0.7": 0
+       },
+       "median_frames_visible_50px": 7.0
+      },
+      "cup": {
+       "iou05": {
+        "n_things": 9,
+        "n_without_detection": 0,
+        "max": 0.2565050423145294,
+        "median": 0.2325240969657898,
+        "n_at_least_0.7": 0
+       },
+       "iou05_px50": {
+        "n_things": 9,
+        "n_without_detection": 3,
+        "max": 0.21106670796871185,
+        "median": 0.1558578461408615,
+        "n_at_least_0.7": 0
+       },
+       "overlap": {
+        "n_things": 9,
+        "n_without_detection": 0,
+        "max": 0.2565050423145294,
+        "median": 0.2325240969657898,
+        "n_at_least_0.7": 0
+       },
+       "median_frames_visible_50px": 2.0
+      },
+      "kettle": {
+       "iou05": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.7227376699447632,
+        "median": 0.7213428318500519,
+        "n_at_least_0.7": 2
+       },
+       "iou05_px50": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.7227376699447632,
+        "median": 0.7213428318500519,
+        "n_at_least_0.7": 2
+       },
+       "overlap": {
+        "n_things": 2,
+        "n_without_detection": 0,
+        "max": 0.7227376699447632,
+        "median": 0.7213428318500519,
+        "n_at_least_0.7": 2
+       },
+       "median_frames_visible_50px": 249.5
+      },
+      "paper": {
+       "iou05": {
+        "n_things": 19,
+        "n_without_detection": 13,
+        "max": 0.08142520487308502,
+        "median": 0.0,
+        "n_at_least_0.7": 0
+       },
+       "iou05_px50": {
+        "n_things": 19,
+        "n_without_detection": 15,
+        "max": 0.08142520487308502,
+        "median": 0.0,
+        "n_at_least_0.7": 0
+       },
+       "overlap": {
+        "n_things": 19,
+        "n_without_detection": 7,
+        "max": 0.09114327281713486,
+        "median": 0.06902352720499039,
+        "n_at_least_0.7": 0
+       },
+       "median_frames_visible_50px": 6.0
+      },
+      "picture": {
+       "iou05": {
+        "n_things": 2,
+        "n_without_detection": 2,
+        "max": 0.0,
+        "median": 0.0,
+        "n_at_least_0.7": 0
+       },
+       "iou05_px50": {
+        "n_things": 2,
+        "n_without_detection": 2,
+        "max": 0.0,
+        "median": 0.0,
+        "n_at_least_0.7": 0
+       },
+       "overlap": {
+        "n_things": 2,
+        "n_without_detection": 2,
+        "max": 0.0,
+        "median": 0.0,
+        "n_at_least_0.7": 0
+       },
+       "median_frames_visible_50px": 40.0
+      }
+     },
+     "overall": {
+      "iou05": {
+       "n_things": 45,
+       "n_without_detection": 18,
+       "max": 0.7227376699447632,
+       "median": 0.07713796198368073,
+       "n_at_least_0.7": 2
+      },
+      "iou05_px50": {
+       "n_things": 45,
+       "n_without_detection": 26,
+       "max": 0.7227376699447632,
+       "median": 0.0,
+       "n_at_least_0.7": 2
+      },
+      "overlap": {
+       "n_things": 45,
+       "n_without_detection": 9,
+       "max": 0.7227376699447632,
+       "median": 0.20375359058380127,
+       "n_at_least_0.7": 2
+      }
+     }
+    },
+    "all_gt_things_in_vocab": {
+     "per_class": {
+      "book": {
+       "iou05": {
+        "n_things": 22,
+        "n_without_detection": 4,
+        "max": 0.3304941952228546,
+        "median": 0.1332678496837616,
+        "n_at_least_0.7": 0
+       },
+       "iou05_px50": {
+        "n_things": 22,
+        "n_without_detection": 12,
+        "max": 0.3110355734825134,
+        "median": 0.0,
+        "n_at_least_0.7": 0
+       },
+       "overlap": {
+        "n_things": 22,
+        "n_without_detection": 0,
+        "max": 0.3304941952228546,
+        "median": 0.27956126630306244,
+        "n_at_least_0.7": 0
+       },
+       "median_frames_visible_50px": 5.0
+      },
+      "cup": {
+       "iou05": {
+        "n_things": 18,
+        "n_without_detection": 0,
+        "max": 0.28490591049194336,
+        "median": 0.22487688064575195,
+        "n_at_least_0.7": 0
+       },
+       "iou05_px50": {
+        "n_things": 18,
+        "n_without_detection": 5,
+        "max": 0.23790183663368225,
+        "median": 0.1458529829978943,
+        "n_at_least_0.7": 0
+       },
+       "overlap": {
+        "n_things": 18,
+        "n_without_detection": 0,
+        "max": 0.28490591049194336,
+        "median": 0.22487688064575195,
+        "n_at_least_0.7": 0
+       },
+       "median_frames_visible_50px": 2.0
+      },
+      "kettle": {
+       "iou05": {
+        "n_things": 3,
+        "n_without_detection": 0,
+        "max": 0.7227376699447632,
+        "median": 0.7199479937553406,
+        "n_at_least_0.7": 3
+       },
+       "iou05_px50": {
+        "n_things": 3,
+        "n_without_detection": 0,
+        "max": 0.7227376699447632,
+        "median": 0.7199479937553406,
+        "n_at_least_0.7": 3
+       },
+       "overlap": {
+        "n_things": 3,
+        "n_without_detection": 0,
+        "max": 0.7227376699447632,
+        "median": 0.7199479937553406,
+        "n_at_least_0.7": 3
+       },
+       "median_frames_visible_50px": 255.0
+      },
+      "paper": {
+       "iou05": {
+        "n_things": 32,
+        "n_without_detection": 18,
+        "max": 0.11643537133932114,
+        "median": 0.0,
+        "n_at_least_0.7": 0
+       },
+       "iou05_px50": {
+        "n_things": 32,
+        "n_without_detection": 21,
+        "max": 0.11643537133932114,
+        "median": 0.0,
+        "n_at_least_0.7": 0
+       },
+       "overlap": {
+        "n_things": 32,
+        "n_without_detection": 9,
+        "max": 0.11643537133932114,
+        "median": 0.06902352720499039,
+        "n_at_least_0.7": 0
+       },
+       "median_frames_visible_50px": 9.5
+      },
+      "picture": {
+       "iou05": {
+        "n_things": 2,
+        "n_without_detection": 2,
+        "max": 0.0,
+        "median": 0.0,
+        "n_at_least_0.7": 0
+       },
+       "iou05_px50": {
+        "n_things": 2,
+        "n_without_detection": 2,
+        "max": 0.0,
+        "median": 0.0,
+        "n_at_least_0.7": 0
+       },
+       "overlap": {
+        "n_things": 2,
+        "n_without_detection": 2,
+        "max": 0.0,
+        "median": 0.0,
+        "n_at_least_0.7": 0
+       },
+       "median_frames_visible_50px": 40.0
+      }
+     },
+     "overall": {
+      "iou05": {
+       "n_things": 77,
+       "n_without_detection": 24,
+       "max": 0.7227376699447632,
+       "median": 0.10045372694730759,
+       "n_at_least_0.7": 3
+      },
+      "iou05_px50": {
+       "n_things": 77,
+       "n_without_detection": 40,
+       "max": 0.7227376699447632,
+       "median": 0.0,
+       "n_at_least_0.7": 3
+      },
+      "overlap": {
+       "n_things": 77,
+       "n_without_detection": 11,
+       "max": 0.7227376699447632,
+       "median": 0.20972967147827148,
+       "n_at_least_0.7": 3
+      }
+     }
+    },
+    "per_removed_thing": {
+     "obj_2": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": null,
+      "frames_visible_50px": 9
+     },
+     "obj_5": {
+      "class": "paper",
+      "iou05": 0.05522754415869713,
+      "iou05_px50": null,
+      "overlap": 0.06902352720499039,
+      "frames_visible_50px": 0
+     },
+     "obj_6": {
+      "class": "paper",
+      "iou05": 0.05785425752401352,
+      "iou05_px50": null,
+      "overlap": 0.06902352720499039,
+      "frames_visible_50px": 0
+     },
+     "obj_13": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": null,
+      "frames_visible_50px": 3
+     },
+     "obj_14": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": 0.06902352720499039,
+      "frames_visible_50px": 6
+     },
+     "obj_15": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": null,
+      "frames_visible_50px": 3
+     },
+     "obj_16": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": null,
+      "frames_visible_50px": 0
+     },
+     "obj_18": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": null,
+      "frames_visible_50px": 0
+     },
+     "obj_20": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": 0.09114327281713486,
+      "frames_visible_50px": 16
+     },
+     "obj_21": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": 0.09114327281713486,
+      "frames_visible_50px": 4
+     },
+     "obj_22": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": 0.09114327281713486,
+      "frames_visible_50px": 36
+     },
+     "obj_23": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": null,
+      "frames_visible_50px": 19
+     },
+     "obj_25": {
+      "class": "picture",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": null,
+      "frames_visible_50px": 39
+     },
+     "obj_27": {
+      "class": "cup",
+      "iou05": 0.20375359058380127,
+      "iou05_px50": null,
+      "overlap": 0.20375359058380127,
+      "frames_visible_50px": 0
+     },
+     "obj_28": {
+      "class": "cup",
+      "iou05": 0.2356555163860321,
+      "iou05_px50": null,
+      "overlap": 0.2356555163860321,
+      "frames_visible_50px": 0
+     },
+     "obj_30": {
+      "class": "cup",
+      "iou05": 0.2553470730781555,
+      "iou05_px50": null,
+      "overlap": 0.2553470730781555,
+      "frames_visible_50px": 0
+     },
+     "obj_31": {
+      "class": "cup",
+      "iou05": 0.2325240969657898,
+      "iou05_px50": 0.1558578461408615,
+      "overlap": 0.2325240969657898,
+      "frames_visible_50px": 8
+     },
+     "obj_33": {
+      "class": "cup",
+      "iou05": 0.20972967147827148,
+      "iou05_px50": 0.15848183631896973,
+      "overlap": 0.20972967147827148,
+      "frames_visible_50px": 1
+     },
+     "obj_34": {
+      "class": "cup",
+      "iou05": 0.2565050423145294,
+      "iou05_px50": 0.21106670796871185,
+      "overlap": 0.2565050423145294,
+      "frames_visible_50px": 17
+     },
+     "obj_37": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": null,
+      "frames_visible_50px": 0
+     },
+     "obj_38": {
+      "class": "picture",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": null,
+      "frames_visible_50px": 41
+     },
+     "obj_40": {
+      "class": "paper",
+      "iou05": 0.051186200231313705,
+      "iou05_px50": 0.051186200231313705,
+      "overlap": 0.0815066322684288,
+      "frames_visible_50px": 25
+     },
+     "obj_41": {
+      "class": "paper",
+      "iou05": 0.08142520487308502,
+      "iou05_px50": 0.08142520487308502,
+      "overlap": 0.0815066322684288,
+      "frames_visible_50px": 39
+     },
+     "obj_45": {
+      "class": "paper",
+      "iou05": 0.07713796198368073,
+      "iou05_px50": 0.07713796198368073,
+      "overlap": 0.0815066322684288,
+      "frames_visible_50px": 54
+     },
+     "obj_46": {
+      "class": "paper",
+      "iou05": 0.058185748755931854,
+      "iou05_px50": 0.058185748755931854,
+      "overlap": 0.06902352720499039,
+      "frames_visible_50px": 9
+     },
+     "obj_49": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": 0.06902352720499039,
+      "frames_visible_50px": 4
+     },
+     "obj_96": {
+      "class": "book",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": 0.2813125550746918,
+      "frames_visible_50px": 0
+     },
+     "obj_98": {
+      "class": "book",
+      "iou05": 0.16222459077835083,
+      "iou05_px50": 0.16100439429283142,
+      "overlap": 0.2813125550746918,
+      "frames_visible_50px": 7
+     },
+     "obj_99": {
+      "class": "book",
+      "iou05": 0.132843017578125,
+      "iou05_px50": null,
+      "overlap": 0.2813125550746918,
+      "frames_visible_50px": 0
+     },
+     "obj_100": {
+      "class": "book",
+      "iou05": 0.16594277322292328,
+      "iou05_px50": null,
+      "overlap": 0.2813125550746918,
+      "frames_visible_50px": 4
+     },
+     "obj_101": {
+      "class": "book",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": 0.2813125550746918,
+      "frames_visible_50px": 0
+     },
+     "obj_102": {
+      "class": "book",
+      "iou05": 0.12634222209453583,
+      "iou05_px50": 0.099306620657444,
+      "overlap": 0.2813125550746918,
+      "frames_visible_50px": 26
+     },
+     "obj_103": {
+      "class": "book",
+      "iou05": 0.16010397672653198,
+      "iou05_px50": 0.13625018298625946,
+      "overlap": 0.2813125550746918,
+      "frames_visible_50px": 6
+     },
+     "obj_105": {
+      "class": "book",
+      "iou05": 0.13929101824760437,
+      "iou05_px50": 0.1084640845656395,
+      "overlap": 0.2707044780254364,
+      "frames_visible_50px": 8
+     },
+     "obj_106": {
+      "class": "book",
+      "iou05": 0.1207568570971489,
+      "iou05_px50": 0.1037147045135498,
+      "overlap": 0.2707044780254364,
+      "frames_visible_50px": 10
+     },
+     "obj_107": {
+      "class": "book",
+      "iou05": 0.10857922583818436,
+      "iou05_px50": 0.10525260120630264,
+      "overlap": 0.2707044780254364,
+      "frames_visible_50px": 15
+     },
+     "obj_112": {
+      "class": "book",
+      "iou05": 0.20526520907878876,
+      "iou05_px50": 0.20526520907878876,
+      "overlap": 0.25170695781707764,
+      "frames_visible_50px": 29
+     },
+     "obj_114": {
+      "class": "book",
+      "iou05": 0.15144401788711548,
+      "iou05_px50": null,
+      "overlap": 0.25170695781707764,
+      "frames_visible_50px": 8
+     },
+     "obj_118": {
+      "class": "paper",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": 0.05132333189249039,
+      "frames_visible_50px": 64
+     },
+     "obj_127": {
+      "class": "kettle",
+      "iou05": 0.7227376699447632,
+      "iou05_px50": 0.7227376699447632,
+      "overlap": 0.7227376699447632,
+      "frames_visible_50px": 255
+     },
+     "obj_129": {
+      "class": "kettle",
+      "iou05": 0.7199479937553406,
+      "iou05_px50": 0.7199479937553406,
+      "overlap": 0.7199479937553406,
+      "frames_visible_50px": 244
+     },
+     "obj_161": {
+      "class": "book",
+      "iou05": null,
+      "iou05_px50": null,
+      "overlap": 0.2813125550746918,
+      "frames_visible_50px": 0
+     },
+     "obj_168": {
+      "class": "cup",
+      "iou05": 0.2438436895608902,
+      "iou05_px50": 0.18230091035366058,
+      "overlap": 0.2438436895608902,
+      "frames_visible_50px": 12
+     },
+     "obj_169": {
+      "class": "cup",
+      "iou05": 0.2285826951265335,
+      "iou05_px50": 0.16014733910560608,
+      "overlap": 0.2285826951265335,
+      "frames_visible_50px": 5
+     },
+     "obj_173": {
+      "class": "cup",
+      "iou05": 0.14850766956806183,
+      "iou05_px50": 0.09738808870315552,
+      "overlap": 0.14850766956806183,
+      "frames_visible_50px": 2
+     }
+    }
+   },
+   "method": "per GT thing: max over all stored frames of the score of any detection whose (merged) class equals the thing's vocabulary class and whose mask, downsampled to 256x192, has IoU >= 0.5 with the GT mask of the thing (id map == thing id) in that frame; 'iou05_px50' = the same counting only frames with >= 50 GT pixels; 'overlap' = any shared pixel. Things without such a detection count as 0 in max/median (n_without_detection counts them). Removed things = union over the three seeds, in vocabulary; 'all_gt_things_in_vocab' = every GT thing of a vocabulary class.",
+   "files": [
+    "/outputs/gt_graphs/9071e139d9.json",
+    "/outputs/runs/9071e139d9_gdino_sam2_iphone_3c2bf3a5/removal/0/removed.json",
+    "/outputs/runs/9071e139d9_gdino_sam2_iphone_3c2bf3a5/removal/1/removed.json",
+    "/outputs/runs/9071e139d9_gdino_sam2_iphone_3c2bf3a5/removal/2/removed.json",
+    "/outputs/seg/gdino_sam2/9071e139d9",
+    "/outputs/visibility/9071e139d9_ids_depthres.npz"
+   ]
+  }
+ ],
+ "2_oracle_recall_decomposition": {
+  "claim": "oracle-mask ceiling: removed (seed, thing) units lost per stage, evaluation scenes",
+  "value": {
+   "0d2ee665be/sam3-downstream oracle (ea931553)": {
+    "n_removed_units": 36,
+    "matched": 35,
+    "lost": 1,
+    "groups_over_seeds": {
+     "a_never_segmented": 0,
+     "b_lost_in_lifting": 0,
+     "c_lost_in_fusion": 1,
+     "d_lost_in_association": 0,
+     "e_matched": 35
+    },
+    "detail_over_seeds": {
+     "never_segmented": 0,
+     "lost_in_lifting": 0,
+     "fusion_filtered_by_k_support": 1,
+     "fusion_all_views_rejected": 0,
+     "fusion_merged_into_other_instance": 0,
+     "association_absorbed_by_remaining": 0,
+     "association_wrong_class": 0,
+     "association_centroid_off": 0,
+     "association_other": 0,
+     "matched": 35
+    },
+    "per_seed": {
+     "0": {
+      "never_segmented": 0,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 1,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 0,
+      "association_absorbed_by_remaining": 0,
+      "association_wrong_class": 0,
+      "association_centroid_off": 0,
+      "association_other": 0,
+      "matched": 11
+     },
+     "1": {
+      "never_segmented": 0,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 0,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 0,
+      "association_absorbed_by_remaining": 0,
+      "association_wrong_class": 0,
+      "association_centroid_off": 0,
+      "association_other": 0,
+      "matched": 12
+     },
+     "2": {
+      "never_segmented": 0,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 0,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 0,
+      "association_absorbed_by_remaining": 0,
+      "association_wrong_class": 0,
+      "association_centroid_off": 0,
+      "association_other": 0,
+      "matched": 12
+     }
+    }
+   },
+   "9071e139d9/sam3-downstream oracle (ea931553)": {
+    "n_removed_units": 69,
+    "matched": 46,
+    "lost": 23,
+    "groups_over_seeds": {
+     "a_never_segmented": 1,
+     "b_lost_in_lifting": 0,
+     "c_lost_in_fusion": 16,
+     "d_lost_in_association": 6,
+     "e_matched": 46
+    },
+    "detail_over_seeds": {
+     "never_segmented": 1,
+     "lost_in_lifting": 0,
+     "fusion_filtered_by_k_support": 11,
+     "fusion_all_views_rejected": 0,
+     "fusion_merged_into_other_instance": 5,
+     "association_absorbed_by_remaining": 5,
+     "association_wrong_class": 0,
+     "association_centroid_off": 0,
+     "association_other": 1,
+     "matched": 46
+    },
+    "per_seed": {
+     "0": {
+      "never_segmented": 0,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 3,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 4,
+      "association_absorbed_by_remaining": 1,
+      "association_wrong_class": 0,
+      "association_centroid_off": 0,
+      "association_other": 0,
+      "matched": 15
+     },
+     "1": {
+      "never_segmented": 1,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 3,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 0,
+      "association_absorbed_by_remaining": 1,
+      "association_wrong_class": 0,
+      "association_centroid_off": 0,
+      "association_other": 1,
+      "matched": 17
+     },
+     "2": {
+      "never_segmented": 0,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 5,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 1,
+      "association_absorbed_by_remaining": 3,
+      "association_wrong_class": 0,
+      "association_centroid_off": 0,
+      "association_other": 0,
+      "matched": 14
+     }
+    }
+   },
+   "0d2ee665be/gdino-downstream oracle (1f9831ee)": {
+    "n_removed_units": 36,
+    "matched": 35,
+    "lost": 1,
+    "groups_over_seeds": {
+     "a_never_segmented": 0,
+     "b_lost_in_lifting": 0,
+     "c_lost_in_fusion": 0,
+     "d_lost_in_association": 1,
+     "e_matched": 35
+    },
+    "detail_over_seeds": {
+     "never_segmented": 0,
+     "lost_in_lifting": 0,
+     "fusion_filtered_by_k_support": 0,
+     "fusion_all_views_rejected": 0,
+     "fusion_merged_into_other_instance": 0,
+     "association_absorbed_by_remaining": 0,
+     "association_wrong_class": 0,
+     "association_centroid_off": 1,
+     "association_other": 0,
+     "matched": 35
+    },
+    "per_seed": {
+     "0": {
+      "never_segmented": 0,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 0,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 0,
+      "association_absorbed_by_remaining": 0,
+      "association_wrong_class": 0,
+      "association_centroid_off": 1,
+      "association_other": 0,
+      "matched": 11
+     },
+     "1": {
+      "never_segmented": 0,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 0,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 0,
+      "association_absorbed_by_remaining": 0,
+      "association_wrong_class": 0,
+      "association_centroid_off": 0,
+      "association_other": 0,
+      "matched": 12
+     },
+     "2": {
+      "never_segmented": 0,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 0,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 0,
+      "association_absorbed_by_remaining": 0,
+      "association_wrong_class": 0,
+      "association_centroid_off": 0,
+      "association_other": 0,
+      "matched": 12
+     }
+    }
+   },
+   "9071e139d9/gdino-downstream oracle (1f9831ee)": {
+    "n_removed_units": 69,
+    "matched": 66,
+    "lost": 3,
+    "groups_over_seeds": {
+     "a_never_segmented": 1,
+     "b_lost_in_lifting": 0,
+     "c_lost_in_fusion": 2,
+     "d_lost_in_association": 0,
+     "e_matched": 66
+    },
+    "detail_over_seeds": {
+     "never_segmented": 1,
+     "lost_in_lifting": 0,
+     "fusion_filtered_by_k_support": 2,
+     "fusion_all_views_rejected": 0,
+     "fusion_merged_into_other_instance": 0,
+     "association_absorbed_by_remaining": 0,
+     "association_wrong_class": 0,
+     "association_centroid_off": 0,
+     "association_other": 0,
+     "matched": 66
+    },
+    "per_seed": {
+     "0": {
+      "never_segmented": 0,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 1,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 0,
+      "association_absorbed_by_remaining": 0,
+      "association_wrong_class": 0,
+      "association_centroid_off": 0,
+      "association_other": 0,
+      "matched": 22
+     },
+     "1": {
+      "never_segmented": 1,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 0,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 0,
+      "association_absorbed_by_remaining": 0,
+      "association_wrong_class": 0,
+      "association_centroid_off": 0,
+      "association_other": 0,
+      "matched": 22
+     },
+     "2": {
+      "never_segmented": 0,
+      "lost_in_lifting": 0,
+      "fusion_filtered_by_k_support": 1,
+      "fusion_all_views_rejected": 0,
+      "fusion_merged_into_other_instance": 0,
+      "association_absorbed_by_remaining": 0,
+      "association_wrong_class": 0,
+      "association_centroid_off": 0,
+      "association_other": 0,
+      "matched": 22
+     }
+    }
+   }
+  },
+  "method": "summary.json failures.0.25.recall_decomposition (groups_over_seeds: a never segmented, b lost in lifting, c lost in fusion = k/support + all views rejected + merged into another instance, d lost in association, e matched); lost = n_removed_units - matched, n_removed_units = sum of len(removed_ids) over the 3 seeds.",
+  "files": [
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_1f9831ee/removal/0/removed.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_1f9831ee/removal/1/removed.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_1f9831ee/removal/2/removed.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_1f9831ee/summary.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_ea931553/removal/0/removed.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_ea931553/removal/1/removed.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_ea931553/removal/2/removed.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_ea931553/summary.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_1f9831ee/removal/0/removed.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_1f9831ee/removal/1/removed.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_1f9831ee/removal/2/removed.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_1f9831ee/summary.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_ea931553/removal/0/removed.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_ea931553/removal/1/removed.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_ea931553/removal/2/removed.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_ea931553/summary.json"
+  ]
+ },
+ "3_oracle_anchor_accuracy": {
+  "claim": "oracle anchor accuracy given a match (type-agnostic over TP), tau 0.25 class-aware",
+  "value": {
+   "cc5237fd77/sam3-downstream oracle (ea931553)": {
+    "mean_over_seeds_type_agnostic_over_tp": 1.0,
+    "per_seed": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0
+    },
+    "pooled_correct_over_tp": "21/21",
+    "pooled_correct_over_tp_with_parent": "16/16"
+   },
+   "acd95847c5/sam3-downstream oracle (ea931553)": {
+    "mean_over_seeds_type_agnostic_over_tp": 0.9259259259259259,
+    "per_seed": {
+     "0": 1.0,
+     "1": 0.8888888888888888,
+     "2": 0.8888888888888888
+    },
+    "pooled_correct_over_tp": "25/27",
+    "pooled_correct_over_tp_with_parent": "15/17"
+   },
+   "f9f95681fd/sam3-downstream oracle (ea931553)": {
+    "mean_over_seeds_type_agnostic_over_tp": 0.8000000000000002,
+    "per_seed": {
+     "0": 0.6,
+     "1": 1.0,
+     "2": 0.8
+    },
+    "pooled_correct_over_tp": "12/15",
+    "pooled_correct_over_tp_with_parent": "5/8"
+   },
+   "0d2ee665be/sam3-downstream oracle (ea931553)": {
+    "mean_over_seeds_type_agnostic_over_tp": 0.8863636363636364,
+    "per_seed": {
+     "0": 0.9090909090909091,
+     "1": 0.8333333333333334,
+     "2": 0.9166666666666666
+    },
+    "pooled_correct_over_tp": "31/35",
+    "pooled_correct_over_tp_with_parent": "22/25"
+   },
+   "9071e139d9/sam3-downstream oracle (ea931553)": {
+    "mean_over_seeds_type_agnostic_over_tp": 0.9761904761904763,
+    "per_seed": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 0.9285714285714286
+    },
+    "pooled_correct_over_tp": "45/46",
+    "pooled_correct_over_tp_with_parent": "42/43"
+   },
+   "cc5237fd77/gdino-downstream oracle (1f9831ee)": {
+    "mean_over_seeds_type_agnostic_over_tp": 1.0,
+    "per_seed": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0
+    },
+    "pooled_correct_over_tp": "21/21",
+    "pooled_correct_over_tp_with_parent": "16/16"
+   },
+   "acd95847c5/gdino-downstream oracle (1f9831ee)": {
+    "mean_over_seeds_type_agnostic_over_tp": 0.9259259259259259,
+    "per_seed": {
+     "0": 1.0,
+     "1": 0.8888888888888888,
+     "2": 0.8888888888888888
+    },
+    "pooled_correct_over_tp": "25/27",
+    "pooled_correct_over_tp_with_parent": "15/17"
+   },
+   "f9f95681fd/gdino-downstream oracle (1f9831ee)": {
+    "mean_over_seeds_type_agnostic_over_tp": 0.8000000000000002,
+    "per_seed": {
+     "0": 0.6,
+     "1": 1.0,
+     "2": 0.8
+    },
+    "pooled_correct_over_tp": "12/15",
+    "pooled_correct_over_tp_with_parent": "5/8"
+   },
+   "0d2ee665be/gdino-downstream oracle (1f9831ee)": {
+    "mean_over_seeds_type_agnostic_over_tp": 0.8863636363636364,
+    "per_seed": {
+     "0": 0.9090909090909091,
+     "1": 0.8333333333333334,
+     "2": 0.9166666666666666
+    },
+    "pooled_correct_over_tp": "31/35",
+    "pooled_correct_over_tp_with_parent": "22/25"
+   },
+   "9071e139d9/gdino-downstream oracle (1f9831ee)": {
+    "mean_over_seeds_type_agnostic_over_tp": 0.9848484848484849,
+    "per_seed": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 0.9545454545454546
+    },
+    "pooled_correct_over_tp": "65/66",
+    "pooled_correct_over_tp_with_parent": "62/63"
+   },
+   "pooled_all_scenes": {
+    "sam3-downstream oracle (ea931553)": {
+     "over_tp": "134/144",
+     "over_tp_with_parent": "100/109"
+    },
+    "gdino-downstream oracle (1f9831ee)": {
+     "over_tp": "154/164",
+     "over_tp_with_parent": "120/129"
+    }
+   }
+  },
+  "method": "summary.json by_tau.0.25.class_aware.anchor_type_agnostic_over_tp (mean over seeds); pooled counts rebuilt from score.json: correct = round(anchor_accuracy.type_agnostic_over_tp * tp) per seed, summed; the 'with_parent' variant uses n_tp_with_parent as the denominator.",
+  "files": [
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_1f9831ee/removal/0/score.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_1f9831ee/removal/1/score.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_1f9831ee/removal/2/score.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_1f9831ee/summary.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_ea931553/removal/0/score.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_ea931553/removal/1/score.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_ea931553/removal/2/score.json",
+   "/outputs/a8/o/runs/0d2ee665be_oracle_iphone_ea931553/summary.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_1f9831ee/removal/0/score.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_1f9831ee/removal/1/score.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_1f9831ee/removal/2/score.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_1f9831ee/summary.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_ea931553/removal/0/score.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_ea931553/removal/1/score.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_ea931553/removal/2/score.json",
+   "/outputs/a8/o/runs/9071e139d9_oracle_iphone_ea931553/summary.json",
+   "/outputs/a8/o/runs/acd95847c5_oracle_iphone_1f9831ee/removal/0/score.json",
+   "/outputs/a8/o/runs/acd95847c5_oracle_iphone_1f9831ee/removal/1/score.json",
+   "/outputs/a8/o/runs/acd95847c5_oracle_iphone_1f9831ee/removal/2/score.json",
+   "/outputs/a8/o/runs/acd95847c5_oracle_iphone_1f9831ee/summary.json",
+   "/outputs/a8/o/runs/acd95847c5_oracle_iphone_ea931553/removal/0/score.json",
+   "/outputs/a8/o/runs/acd95847c5_oracle_iphone_ea931553/removal/1/score.json",
+   "/outputs/a8/o/runs/acd95847c5_oracle_iphone_ea931553/removal/2/score.json",
+   "/outputs/a8/o/runs/acd95847c5_oracle_iphone_ea931553/summary.json",
+   "/outputs/a8/o/runs/cc5237fd77_oracle_iphone_1f9831ee/removal/0/score.json",
+   "/outputs/a8/o/runs/cc5237fd77_oracle_iphone_1f9831ee/removal/1/score.json",
+   "/outputs/a8/o/runs/cc5237fd77_oracle_iphone_1f9831ee/removal/2/score.json",
+   "/outputs/a8/o/runs/cc5237fd77_oracle_iphone_1f9831ee/summary.json",
+   "/outputs/a8/o/runs/cc5237fd77_oracle_iphone_ea931553/removal/0/score.json",
+   "/outputs/a8/o/runs/cc5237fd77_oracle_iphone_ea931553/removal/1/score.json",
+   "/outputs/a8/o/runs/cc5237fd77_oracle_iphone_ea931553/removal/2/score.json",
+   "/outputs/a8/o/runs/cc5237fd77_oracle_iphone_ea931553/summary.json",
+   "/outputs/a8/o/runs/f9f95681fd_oracle_iphone_1f9831ee/removal/0/score.json",
+   "/outputs/a8/o/runs/f9f95681fd_oracle_iphone_1f9831ee/removal/1/score.json",
+   "/outputs/a8/o/runs/f9f95681fd_oracle_iphone_1f9831ee/removal/2/score.json",
+   "/outputs/a8/o/runs/f9f95681fd_oracle_iphone_1f9831ee/summary.json",
+   "/outputs/a8/o/runs/f9f95681fd_oracle_iphone_ea931553/removal/0/score.json",
+   "/outputs/a8/o/runs/f9f95681fd_oracle_iphone_ea931553/removal/1/score.json",
+   "/outputs/a8/o/runs/f9f95681fd_oracle_iphone_ea931553/removal/2/score.json",
+   "/outputs/a8/o/runs/f9f95681fd_oracle_iphone_ea931553/summary.json"
+  ]
+ },
+ "4_centroid_error": {
+  "claim": "centroid error median over TPs, tau 0.25 class-aware, frozen models, 5 scenes (metres)",
+  "value": {
+   "sam3": {
+    "per_scene": {
+     "cc5237fd77": {
+      "mean_over_seeds_of_median_m": 0.07605381262760043,
+      "pooled_median_m": 0.08613270890840202,
+      "n_tp": 10
+     },
+     "acd95847c5": {
+      "mean_over_seeds_of_median_m": 0.04067190213196579,
+      "pooled_median_m": 0.02446375938146145,
+      "n_tp": 11
+     },
+     "f9f95681fd": {
+      "mean_over_seeds_of_median_m": 0.017898576060058437,
+      "pooled_median_m": 0.015042107710262008,
+      "n_tp": 10
+     },
+     "0d2ee665be": {
+      "mean_over_seeds_of_median_m": 0.03156670931349307,
+      "pooled_median_m": 0.030915849803063403,
+      "n_tp": 9
+     },
+     "9071e139d9": {
+      "mean_over_seeds_of_median_m": 0.06666775177944423,
+      "pooled_median_m": 0.03747706613756724,
+      "n_tp": 12
+     }
+    },
+    "range_of_mean_over_seeds_of_median_m": [
+     0.017898576060058437,
+     0.07605381262760043
+    ],
+    "range_of_pooled_median_m": [
+     0.015042107710262008,
+     0.08613270890840202
+    ],
+    "pooled_median_all_scenes_m": 0.030915849803063403,
+    "n_tp_all_scenes": 52
+   },
+   "gdino_sam2": {
+    "per_scene": {
+     "cc5237fd77": {
+      "mean_over_seeds_of_median_m": 0.058640585816785405,
+      "pooled_median_m": 0.06014827799575745,
+      "n_tp": 10
+     },
+     "acd95847c5": {
+      "mean_over_seeds_of_median_m": 0.03314536179454339,
+      "pooled_median_m": 0.033296210267583254,
+      "n_tp": 12
+     },
+     "f9f95681fd": {
+      "mean_over_seeds_of_median_m": 0.012650140893967132,
+      "pooled_median_m": 0.00995392226198669,
+      "n_tp": 4
+     },
+     "0d2ee665be": {
+      "mean_over_seeds_of_median_m": 0.03195630996842807,
+      "pooled_median_m": 0.03208343457450741,
+      "n_tp": 7
+     },
+     "9071e139d9": {
+      "mean_over_seeds_of_median_m": 0.010136777350830198,
+      "pooled_median_m": 0.010136777350830198,
+      "n_tp": 4
+     }
+    },
+    "range_of_mean_over_seeds_of_median_m": [
+     0.010136777350830198,
+     0.058640585816785405
+    ],
+    "range_of_pooled_median_m": [
+     0.00995392226198669,
+     0.06014827799575745
+    ],
+    "pooled_median_all_scenes_m": 0.03014458694596033,
+    "n_tp_all_scenes": 37
+   }
+  },
+  "method": "summary.json by_tau.0.25.class_aware.centroid_error_median.mean (mean over seeds of per-seed medians) and the median of all TP distances in removal/<seed>/matches.json (0.25.class_aware.tp[].distance) pooled over seeds (per scene) and over scenes.",
+  "files": [
+   "/outputs/a8/o/runs/acd95847c5_gdino_sam2_iphone_3c2bf3a5/removal/0/matches.json",
+   "/outputs/a8/o/runs/acd95847c5_gdino_sam2_iphone_3c2bf3a5/removal/1/matches.json",
+   "/outputs/a8/o/runs/acd95847c5_gdino_sam2_iphone_3c2bf3a5/removal/2/matches.json",
+   "/outputs/a8/o/runs/acd95847c5_gdino_sam2_iphone_3c2bf3a5/summary.json",
+   "/outputs/a8/o/runs/acd95847c5_sam3_iphone_d6dcbbcf/removal/0/matches.json",
+   "/outputs/a8/o/runs/acd95847c5_sam3_iphone_d6dcbbcf/removal/1/matches.json",
+   "/outputs/a8/o/runs/acd95847c5_sam3_iphone_d6dcbbcf/removal/2/matches.json",
+   "/outputs/a8/o/runs/acd95847c5_sam3_iphone_d6dcbbcf/summary.json",
+   "/outputs/a8/o/runs/cc5237fd77_gdino_sam2_iphone_3c2bf3a5/removal/0/matches.json",
+   "/outputs/a8/o/runs/cc5237fd77_gdino_sam2_iphone_3c2bf3a5/removal/1/matches.json",
+   "/outputs/a8/o/runs/cc5237fd77_gdino_sam2_iphone_3c2bf3a5/removal/2/matches.json",
+   "/outputs/a8/o/runs/cc5237fd77_gdino_sam2_iphone_3c2bf3a5/summary.json",
+   "/outputs/a8/o/runs/cc5237fd77_sam3_iphone_d6dcbbcf/removal/0/matches.json",
+   "/outputs/a8/o/runs/cc5237fd77_sam3_iphone_d6dcbbcf/removal/1/matches.json",
+   "/outputs/a8/o/runs/cc5237fd77_sam3_iphone_d6dcbbcf/removal/2/matches.json",
+   "/outputs/a8/o/runs/cc5237fd77_sam3_iphone_d6dcbbcf/summary.json",
+   "/outputs/a8/o/runs/f9f95681fd_gdino_sam2_iphone_3c2bf3a5/removal/0/matches.json",
+   "/outputs/a8/o/runs/f9f95681fd_gdino_sam2_iphone_3c2bf3a5/removal/1/matches.json",
+   "/outputs/a8/o/runs/f9f95681fd_gdino_sam2_iphone_3c2bf3a5/removal/2/matches.json",
+   "/outputs/a8/o/runs/f9f95681fd_gdino_sam2_iphone_3c2bf3a5/summary.json",
+   "/outputs/a8/o/runs/f9f95681fd_sam3_iphone_d6dcbbcf/removal/0/matches.json",
+   "/outputs/a8/o/runs/f9f95681fd_sam3_iphone_d6dcbbcf/removal/1/matches.json",
+   "/outputs/a8/o/runs/f9f95681fd_sam3_iphone_d6dcbbcf/removal/2/matches.json",
+   "/outputs/a8/o/runs/f9f95681fd_sam3_iphone_d6dcbbcf/summary.json",
+   "/outputs/runs/0d2ee665be_gdino_sam2_iphone_3c2bf3a5/removal/0/matches.json",
+   "/outputs/runs/0d2ee665be_gdino_sam2_iphone_3c2bf3a5/removal/1/matches.json",
+   "/outputs/runs/0d2ee665be_gdino_sam2_iphone_3c2bf3a5/removal/2/matches.json",
+   "/outputs/runs/0d2ee665be_gdino_sam2_iphone_3c2bf3a5/summary.json",
+   "/outputs/runs/0d2ee665be_sam3_iphone_d6dcbbcf/removal/0/matches.json",
+   "/outputs/runs/0d2ee665be_sam3_iphone_d6dcbbcf/removal/1/matches.json",
+   "/outputs/runs/0d2ee665be_sam3_iphone_d6dcbbcf/removal/2/matches.json",
+   "/outputs/runs/0d2ee665be_sam3_iphone_d6dcbbcf/summary.json",
+   "/outputs/runs/9071e139d9_gdino_sam2_iphone_3c2bf3a5/removal/0/matches.json",
+   "/outputs/runs/9071e139d9_gdino_sam2_iphone_3c2bf3a5/removal/1/matches.json",
+   "/outputs/runs/9071e139d9_gdino_sam2_iphone_3c2bf3a5/removal/2/matches.json",
+   "/outputs/runs/9071e139d9_gdino_sam2_iphone_3c2bf3a5/summary.json",
+   "/outputs/runs/9071e139d9_sam3_iphone_d6dcbbcf/removal/0/matches.json",
+   "/outputs/runs/9071e139d9_sam3_iphone_d6dcbbcf/removal/1/matches.json",
+   "/outputs/runs/9071e139d9_sam3_iphone_d6dcbbcf/removal/2/matches.json",
+   "/outputs/runs/9071e139d9_sam3_iphone_d6dcbbcf/summary.json"
+  ]
+ },
+ "5_support_ratios": [
+  {
+   "claim": "support ratios of SAM 3 fused objects whose GT instance list contains books 19, 20, 21, 23, cc5237fd77",
+   "value": {
+    "dropped_by_support": [
+     {
+      "fused_id": 19,
+      "label": "paper",
+      "instance_ids": [
+       21
+      ],
+      "support_ratio": 0.746031746031746,
+      "n_frames_detected": 47,
+      "n_frames_expected": 63
+     },
+     {
+      "fused_id": 31,
+      "label": "book",
+      "instance_ids": [
+       19,
+       20,
+       21,
+       23
+      ],
+      "support_ratio": 0.7348066298342542,
+      "n_frames_detected": 133,
+      "n_frames_expected": 181
+     },
+     {
+      "fused_id": 33,
+      "label": "book",
+      "instance_ids": [
+       21,
+       22,
+       23
+      ],
+      "support_ratio": 0.42857142857142855,
+      "n_frames_detected": 75,
+      "n_frames_expected": 175
+     },
+     {
+      "fused_id": 34,
+      "label": "book",
+      "instance_ids": [
+       21,
+       23
+      ],
+      "support_ratio": 0.5028571428571429,
+      "n_frames_detected": 88,
+      "n_frames_expected": 175
+     },
+     {
+      "fused_id": 41,
+      "label": "book",
+      "instance_ids": [
+       19,
+       20
+      ],
+      "support_ratio": 0.32222222222222224,
+      "n_frames_detected": 58,
+      "n_frames_expected": 180
+     },
+     {
+      "fused_id": 136,
+      "label": "paper",
+      "instance_ids": [
+       19
+      ],
+      "support_ratio": 0.04666666666666667,
+      "n_frames_detected": 7,
+      "n_frames_expected": 150
+     }
+    ],
+    "kept": [],
+    "min_support": 0.8
+   },
+   "method": "fused_objects.json: removed_by_support[] and objects[] with fields instance_ids (GT instances of the fused object's detections), support_ratio, n_frames_detected, n_frames_expected. fused_objects.json is written once per run (fusion and the support filter do not depend on the removal seed), so the ratios are identical for the three seeds. 'dropped' = in removed_by_support, 'kept' = in objects.",
+   "files": [
+    "/outputs/a8/o/runs/cc5237fd77_sam3_iphone_d6dcbbcf/fused_objects.json",
+    "/outputs/a8/o/runs/cc5237fd77_sam3_iphone_d6dcbbcf/summary.json"
+   ]
+  },
+  {
+   "claim": "support ratios of SAM 3 fused objects whose GT instance list contains obj_100, 9071e139d9",
+   "value": {
+    "dropped_by_support": [
+     {
+      "fused_id": 20,
+      "label": "book",
+      "instance_ids": [
+       95,
+       97,
+       99,
+       100,
+       102
+      ],
+      "support_ratio": 0.5,
+      "n_frames_detected": 9,
+      "n_frames_expected": 18
+     },
+     {
+      "fused_id": 22,
+      "label": "book",
+      "instance_ids": [
+       99,
+       100,
+       102,
+       161
+      ],
+      "support_ratio": 0.6285714285714286,
+      "n_frames_detected": 22,
+      "n_frames_expected": 35
+     },
+     {
+      "fused_id": 29,
+      "label": "book",
+      "instance_ids": [
+       100,
+       102,
+       161
+      ],
+      "support_ratio": 0.4,
+      "n_frames_detected": 16,
+      "n_frames_expected": 40
+     }
+    ],
+    "kept": [],
+    "min_support": 0.8
+   },
+   "method": "fused_objects.json: removed_by_support[] and objects[] with fields instance_ids (GT instances of the fused object's detections), support_ratio, n_frames_detected, n_frames_expected. fused_objects.json is written once per run (fusion and the support filter do not depend on the removal seed), so the ratios are identical for the three seeds. 'dropped' = in removed_by_support, 'kept' = in objects.",
+   "files": [
+    "/outputs/runs/9071e139d9_sam3_iphone_d6dcbbcf/fused_objects.json",
+    "/outputs/runs/9071e139d9_sam3_iphone_d6dcbbcf/summary.json"
+   ]
+  }
+ ]
+}

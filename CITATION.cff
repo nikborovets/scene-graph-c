@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below. If you use ScanNet++, cite the dataset paper as well."
+type: software
+title: "Putting small objects back into a 3D scene graph (scene-graph-c)"
+abstract: >-
+  Student project, DTL Track D "Living Scene Graphs", subproject C. Small objects are detected in iPhone RGB-D frames
+  of ScanNet++ scenes, lifted to 3D and inserted into a 3D scene graph. The method is scored by removing objects from
+  the ground-truth graph and counting which ones come back.
+authors:
+  - family-names: Borovets
+    given-names: Nikolai
+version: 0.1.0
+date-released: 2026-12-29
+license: MIT
+repository-code: "https://github.com/nikborovets/scene-graph-c"
+keywords:
+  - 3D scene graph
+  - open-vocabulary segmentation
+  - RGB-D
+  - ScanNet++
+references:
+  - type: conference-paper
+    title: "ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes"
+    authors:
+      - family-names: Yeshwanth
+        given-names: Chandan
+      - family-names: Liu
+        given-names: Yueh-Cheng
+      - family-names: Nießner
+        given-names: Matthias
+      - family-names: Dai
+        given-names: Angela
+    collection-title: "Proceedings of the International Conference on Computer Vision (ICCV)"
+    year: 2023

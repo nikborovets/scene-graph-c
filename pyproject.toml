@@ -1,0 +1,50 @@
+[project]
+name = "scene-graph-c"
+version = "0.1.0"
+description = "Small object detection, 3D lifting and scene-graph insertion (DTL Track D, Subproject C)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "lz4>=4.4",
+    "networkx>=3.2",
+    "numpy>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170",
+    "pytest>=9.1",
+    "ruff>=0.17,<0.18",
+]
+figures = [
+    "matplotlib>=3.9",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+# `just lint` runs `uv check` with ty 1.5.0, and that version of ty needs uv 0.13.2 or newer.
+[tool.uv]
+required-version = ">=0.13.2"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "NPY", "PTH"]
+
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ty.rules]
+# GPU-only imports (torch, PIL) carry `ty: ignore[import-not-found]`; PIL resolves when the figures group is installed.
+unused-ignore-comment = "ignore"

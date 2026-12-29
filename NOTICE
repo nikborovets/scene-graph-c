@@ -1,0 +1,39 @@
+scene-graph-c
+
+The source code of this repository is licensed under the MIT licence; LICENSE names the copyright holder. The licence covers the source
+code only.
+
+Data derived from ScanNet++
+---------------------------
+This repository contains no ScanNet++ scans, images, depth, meshes, poses, masks or annotation files, and nothing
+rendered from them. It does contain results that were derived from the dataset:
+
+* scene ids and object ids, class labels, label counts per scene, room sizes and file sizes (docs/measurements/,
+  docs/tables/, configs/, docs/);
+* scores and plots, and results and audit verdicts per object, such as whether an object was found (docs/tables/,
+  docs/figures/, docs/);
+* corrections of on/in relations made in this project by AI agents that looked at rendered images
+  (gt_corrections/).
+
+These items are derived from ScanNet++, so its terms of use may apply to them. They are of little use without the
+dataset. Access to ScanNet++ is given by its authors, for non-commercial research and education:
+  https://scannetpp.mlsg.cit.tum.de/scannetpp/
+  https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf
+
+  C. Yeshwanth, Y.-C. Liu, M. Niessner, A. Dai. ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes. ICCV 2023.
+
+Model weights
+-------------
+No weights are included. This work used the following models, each under its own licence:
+
+* SAM 3 (SAM Materials, Meta), SAM License, gated access
+* SAM 2.1 (Meta), Apache-2.0
+* Grounding DINO (IDEA Research), Apache-2.0
+* CLIP ViT-L/14 (OpenAI), MIT in the OpenAI repository
+* CuTR (Cubify Anything, Apple), released RGB-D weights, research use only (post hoc probe, notebook 17)
+* Qwen3.8-27B (Qwen team), open weights, under the licence on its model page (post hoc probe, notebook 17)
+
+Third-party software
+--------------------
+The packages that the code uses or that the Docker image installs (for example PyTorch, Transformers, Open3D, uv and
+the packages in uv.lock) are not part of this repository and keep their own licences.

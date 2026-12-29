@@ -1,0 +1,758 @@
+{
+ "note": "Notebook 14 (post hoc): SAM 3 with 32 added prompts (configs/vocabulary_n14.json) on 12 diagnosis-half scenes; frozen downstream d6dcbbcf unchanged. Units are (seed, removed thing) pairs, 3 seeds. tau 0.25, class-aware. Old = notebook 12 runs, base vocabulary and GT class map; new = n14 runs, n14 vocabulary and map. diff_ci: paired scene bootstrap of the recall difference (scenes resampled with replacement, 200,000 resamples, random.Random(14) restarted for every row, nearest-rank 95 % percentile; rounded to 4 decimals). fix1 = notebook 13's prediction-side size rule (post hoc). without_excluded drops the 4 scenes under notebook 13's exclusion rule. Values unrounded.",
+ "scenes": [
+  "09c1414f1b",
+  "5f99900f09",
+  "f3685d06a9",
+  "5942004064",
+  "7bc286c1b6",
+  "c5439f4607",
+  "578511c8a9",
+  "b0a08200c9",
+  "c50d2d1d42",
+  "f3d64c30f8",
+  "f2dc06b1d2",
+  "3f15a9266d"
+ ],
+ "excluded_scenes": [
+  "5f99900f09",
+  "b0a08200c9",
+  "f2dc06b1d2",
+  "3f15a9266d"
+ ],
+ "checks_all_true": true,
+ "results": {
+  "all12": {
+   "main": {
+    "n_scenes": 12,
+    "all": {
+     "units": 510,
+     "tp_old": 95,
+     "tp_new": 97,
+     "recall_old": 0.18627450980392157,
+     "recall_new": 0.19019607843137254,
+     "diff": 0.00392156862745098,
+     "diff_ci": [
+      -0.0123,
+      0.0175
+     ]
+    },
+    "base_in_vocab": {
+     "units": 364,
+     "tp_old": 95,
+     "tp_new": 88,
+     "recall_old": 0.260989010989011,
+     "recall_new": 0.24175824175824176,
+     "diff": -0.019230769230769232,
+     "diff_ci": [
+      -0.0524,
+      0.0
+     ]
+    },
+    "newly_in_vocab": {
+     "units": 43,
+     "tp_old": 0,
+     "tp_new": 9,
+     "recall_old": 0.0,
+     "recall_new": 0.20930232558139536,
+     "diff": 0.20930232558139536,
+     "diff_ci": [
+      0.0444,
+      0.4545
+     ]
+    },
+    "oov_both": {
+     "units": 103,
+     "tp_old": 0,
+     "tp_new": 0,
+     "recall_old": 0.0,
+     "recall_new": 0.0,
+     "diff": 0.0,
+     "diff_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "precision_old": 0.1752767527675277,
+    "fp_old": 447,
+    "tp_old": 95,
+    "precision_new": 0.11700844390832328,
+    "fp_new": 732,
+    "tp_new": 97,
+    "fp_new_new_class": 318,
+    "base_units_lost": 8,
+    "base_units_gained": 1
+   },
+   "fix1": {
+    "n_scenes": 12,
+    "all": {
+     "units": 510,
+     "tp_old": 89,
+     "tp_new": 92,
+     "recall_old": 0.17450980392156862,
+     "recall_new": 0.1803921568627451,
+     "diff": 0.0058823529411764705,
+     "diff_ci": [
+      -0.012,
+      0.0241
+     ]
+    },
+    "base_in_vocab": {
+     "units": 364,
+     "tp_old": 89,
+     "tp_new": 84,
+     "recall_old": 0.2445054945054945,
+     "recall_new": 0.23076923076923078,
+     "diff": -0.013736263736263736,
+     "diff_ci": [
+      -0.0437,
+      0.0042
+     ]
+    },
+    "newly_in_vocab": {
+     "units": 43,
+     "tp_old": 0,
+     "tp_new": 8,
+     "recall_old": 0.0,
+     "recall_new": 0.18604651162790697,
+     "diff": 0.18604651162790697,
+     "diff_ci": [
+      0.0444,
+      0.4118
+     ]
+    },
+    "oov_both": {
+     "units": 103,
+     "tp_old": 0,
+     "tp_new": 0,
+     "recall_old": 0.0,
+     "recall_new": 0.0,
+     "diff": 0.0,
+     "diff_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "precision_old": 0.21975308641975308,
+    "fp_old": 316,
+    "tp_old": 89,
+    "precision_new": 0.17037037037037037,
+    "fp_new": 448,
+    "tp_new": 92,
+    "fp_new_new_class": 153,
+    "base_units_lost": 6,
+    "base_units_gained": 1
+   }
+  },
+  "without_excluded": {
+   "main": {
+    "n_scenes": 8,
+    "all": {
+     "units": 285,
+     "tp_old": 74,
+     "tp_new": 74,
+     "recall_old": 0.2596491228070175,
+     "recall_new": 0.2596491228070175,
+     "diff": 0.0,
+     "diff_ci": [
+      -0.0183,
+      0.0245
+     ]
+    },
+    "base_in_vocab": {
+     "units": 168,
+     "tp_old": 74,
+     "tp_new": 67,
+     "recall_old": 0.44047619047619047,
+     "recall_new": 0.39880952380952384,
+     "diff": -0.041666666666666664,
+     "diff_ci": [
+      -0.0642,
+      0.0
+     ]
+    },
+    "newly_in_vocab": {
+     "units": 39,
+     "tp_old": 0,
+     "tp_new": 7,
+     "recall_old": 0.0,
+     "recall_new": 0.1794871794871795,
+     "diff": 0.1794871794871795,
+     "diff_ci": [
+      0.0256,
+      0.4324
+     ]
+    },
+    "oov_both": {
+     "units": 78,
+     "tp_old": 0,
+     "tp_new": 0,
+     "recall_old": 0.0,
+     "recall_new": 0.0,
+     "diff": 0.0,
+     "diff_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "precision_old": 0.19786096256684493,
+    "fp_old": 300,
+    "tp_old": 74,
+    "precision_new": 0.12736660929432014,
+    "fp_new": 507,
+    "tp_new": 74,
+    "fp_new_new_class": 231,
+    "base_units_lost": 8,
+    "base_units_gained": 1
+   },
+   "fix1": {
+    "n_scenes": 8,
+    "all": {
+     "units": 285,
+     "tp_old": 69,
+     "tp_new": 70,
+     "recall_old": 0.24210526315789474,
+     "recall_new": 0.24561403508771928,
+     "diff": 0.0035087719298245615,
+     "diff_ci": [
+      -0.0183,
+      0.0349
+     ]
+    },
+    "base_in_vocab": {
+     "units": 168,
+     "tp_old": 69,
+     "tp_new": 64,
+     "recall_old": 0.4107142857142857,
+     "recall_new": 0.38095238095238093,
+     "diff": -0.02976190476190476,
+     "diff_ci": [
+      -0.0577,
+      0.0088
+     ]
+    },
+    "newly_in_vocab": {
+     "units": 39,
+     "tp_old": 0,
+     "tp_new": 6,
+     "recall_old": 0.0,
+     "recall_new": 0.15384615384615385,
+     "diff": 0.15384615384615385,
+     "diff_ci": [
+      0.0256,
+      0.375
+     ]
+    },
+    "oov_both": {
+     "units": 78,
+     "tp_old": 0,
+     "tp_new": 0,
+     "recall_old": 0.0,
+     "recall_new": 0.0,
+     "diff": 0.0,
+     "diff_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "precision_old": 0.23469387755102042,
+    "fp_old": 225,
+    "tp_old": 69,
+    "precision_new": 0.17902813299232737,
+    "fp_new": 321,
+    "tp_new": 70,
+    "fp_new_new_class": 117,
+    "base_units_lost": 6,
+    "base_units_gained": 1
+   }
+  }
+ },
+ "newly_in_vocab_units_by_class": {
+  "jar": 13,
+  "monitor": 6,
+  "crate": 5,
+  "paper towel": 4,
+  "slippers": 2,
+  "binder": 2,
+  "bowl": 2,
+  "marker": 2,
+  "blanket": 1,
+  "soap dispenser": 1,
+  "pot": 1,
+  "basket": 1,
+  "coat hanger": 1,
+  "clock": 1,
+  "bucket": 1
+ },
+ "newly_in_vocab_tp_by_class": {
+  "crate": 2,
+  "monitor": 2,
+  "paper towel": 1,
+  "pot": 1,
+  "basket": 1,
+  "clock": 1,
+  "bucket": 1
+ },
+ "new_class_fps_by_label": {
+  "cushion": 96,
+  "monitor": 69,
+  "rack": 36,
+  "pot": 30,
+  "painting": 18,
+  "printer": 12,
+  "container": 9,
+  "tissue box": 9,
+  "pillow": 6,
+  "suitcase": 6,
+  "stapler": 6,
+  "blanket": 3,
+  "toilet brush": 3,
+  "table lamp": 3,
+  "crate": 3,
+  "whiteboard eraser": 3,
+  "marker": 3,
+  "clock": 3
+ },
+ "oov_both_units_by_label": {
+  "file": 17,
+  "knife": 6,
+  "alligator clips": 4,
+  "paper stapler": 4,
+  "plant pot coaster": 3,
+  "machine": 2,
+  "lint roller": 2,
+  "bunny chocolate": 2,
+  "power panel": 2,
+  "rug": 2,
+  "dumbbell": 2,
+  "magnets": 2,
+  "jug": 2,
+  "shower handle": 2,
+  "toothpaste": 2,
+  "toilet paper holder": 2,
+  "surface cleaning liquid": 2,
+  "boot": 2,
+  "flip flop": 2,
+  "wall lamp": 2,
+  "desk fan": 2,
+  "vacuum flask": 2,
+  "soap": 1,
+  "laboratory equipment": 1,
+  "covered power socket": 1,
+  "faucet": 1,
+  "plastic case": 1,
+  "button": 1,
+  "barcode scanner": 1,
+  "first aid cabinet": 1,
+  "soldering iron": 1,
+  "silicon gun": 1,
+  "plant pot mat": 1,
+  "door handle": 1,
+  "mop cloth": 1,
+  "coffee machine": 1,
+  "french press": 1,
+  "pencil holder": 1,
+  "mousepad": 1,
+  "hand washing soap": 1,
+  "cloth": 1,
+  "shower faucet": 1,
+  "toilet flush button": 1,
+  "shower gel": 1,
+  "ventilator": 1,
+  "dish drainer": 1,
+  "coffee maker": 1,
+  "lab equipment": 1,
+  "emergency kit": 1,
+  "spotlight": 1,
+  "coaster": 1,
+  "helmet": 1,
+  "bananas": 1,
+  "kitchen glove": 1,
+  "knife holder": 1,
+  "sponge": 1,
+  "kitchen utensils": 1
+ },
+ "base_detections": {
+  "total_old": 36040,
+  "total_new": 34493,
+  "by_class": {
+   "box": [
+    6022,
+    5465
+   ],
+   "picture": [
+    1651,
+    1184
+   ],
+   "bottle": [
+    5221,
+    5085
+   ],
+   "towel": [
+    920,
+    791
+   ],
+   "toilet paper": [
+    512,
+    426
+   ],
+   "bag": [
+    760,
+    692
+   ],
+   "trash can": [
+    1683,
+    1623
+   ],
+   "computer tower": [
+    3428,
+    3409
+   ],
+   "paper": [
+    5730,
+    5718
+   ],
+   "shoe": [
+    141,
+    137
+   ],
+   "cup": [
+    674,
+    671
+   ],
+   "plate": [
+    1202,
+    1199
+   ],
+   "speaker": [
+    548,
+    547
+   ],
+   "kettle": [
+    601,
+    600
+   ],
+   "laptop": [
+    112,
+    111
+   ],
+   "power strip": [
+    209,
+    209
+   ],
+   "plant": [
+    2001,
+    2001
+   ],
+   "mouse": [
+    972,
+    972
+   ],
+   "telephone": [
+    242,
+    242
+   ],
+   "book": [
+    2158,
+    2158
+   ],
+   "backpack": [
+    13,
+    13
+   ],
+   "mug": [
+    0,
+    0
+   ],
+   "headphone": [
+    199,
+    199
+   ],
+   "keyboard": [
+    1041,
+    1041
+   ]
+  },
+  "per_scene": {
+   "09c1414f1b": [
+    4136,
+    3806
+   ],
+   "3f15a9266d": [
+    2552,
+    2436
+   ],
+   "578511c8a9": [
+    4553,
+    4506
+   ],
+   "5942004064": [
+    4123,
+    3657
+   ],
+   "5f99900f09": [
+    2584,
+    2510
+   ],
+   "7bc286c1b6": [
+    777,
+    760
+   ],
+   "b0a08200c9": [
+    4349,
+    4272
+   ],
+   "c50d2d1d42": [
+    4096,
+    3995
+   ],
+   "c5439f4607": [
+    1605,
+    1450
+   ],
+   "f2dc06b1d2": [
+    2221,
+    2185
+   ],
+   "f3685d06a9": [
+    251,
+    238
+   ],
+   "f3d64c30f8": [
+    4793,
+    4678
+   ]
+  },
+  "new_class_total": 18382
+ },
+ "changed_base_units": [
+  {
+   "scene": "09c1414f1b",
+   "seed": "0",
+   "thing": "obj_287",
+   "gt_label": "bottle",
+   "tp_in": "old",
+   "pred_label": "bottle",
+   "mechanism": "neighbour_removed_by_support_then_association",
+   "n_detections_tp_run": 76,
+   "n_detections_other_run": 76
+  },
+  {
+   "scene": "09c1414f1b",
+   "seed": "1",
+   "thing": "obj_286",
+   "gt_label": "bottle",
+   "tp_in": "old",
+   "pred_label": "bottle",
+   "mechanism": "neighbour_removed_by_support_then_association",
+   "n_detections_tp_run": 76,
+   "n_detections_other_run": 76
+  },
+  {
+   "scene": "09c1414f1b",
+   "seed": "2",
+   "thing": "obj_287",
+   "gt_label": "bottle",
+   "tp_in": "old",
+   "pred_label": "bottle",
+   "mechanism": "neighbour_removed_by_support_then_association",
+   "n_detections_tp_run": 76,
+   "n_detections_other_run": 76
+  },
+  {
+   "scene": "578511c8a9",
+   "seed": "1",
+   "thing": "obj_41",
+   "gt_label": "computer tower",
+   "tp_in": "new",
+   "pred_label": "computer tower",
+   "mechanism": "own_object_crosses_support",
+   "n_detections_tp_run": 13,
+   "n_detections_other_run": 14
+  },
+  {
+   "scene": "5942004064",
+   "seed": "0",
+   "thing": "obj_67",
+   "gt_label": "photo frame",
+   "tp_in": "old",
+   "pred_label": "picture",
+   "mechanism": "own_object_crosses_support",
+   "n_detections_tp_run": 32,
+   "n_detections_other_run": 26
+  },
+  {
+   "scene": "5942004064",
+   "seed": "2",
+   "thing": "obj_77",
+   "gt_label": "picture",
+   "tp_in": "old",
+   "pred_label": "picture",
+   "mechanism": "own_object_crosses_support",
+   "n_detections_tp_run": 64,
+   "n_detections_other_run": 28
+  },
+  {
+   "scene": "c50d2d1d42",
+   "seed": "0",
+   "thing": "obj_41",
+   "gt_label": "box",
+   "tp_in": "old",
+   "pred_label": "box",
+   "mechanism": "own_object_crosses_support",
+   "n_detections_tp_run": 169,
+   "n_detections_other_run": 76
+  },
+  {
+   "scene": "f3d64c30f8",
+   "seed": "0",
+   "thing": "obj_128",
+   "gt_label": "box",
+   "tp_in": "old",
+   "pred_label": "box",
+   "mechanism": "own_object_crosses_support",
+   "n_detections_tp_run": 106,
+   "n_detections_other_run": 95
+  },
+  {
+   "scene": "f3d64c30f8",
+   "seed": "2",
+   "thing": "obj_128",
+   "gt_label": "box",
+   "tp_in": "old",
+   "pred_label": "box",
+   "mechanism": "own_object_crosses_support",
+   "n_detections_tp_run": 106,
+   "n_detections_other_run": 95
+  }
+ ],
+ "mechanism_check": {
+  "note": "Mechanism check (scripts/posthoc/vocab_nms_check.py, 12 scenes): segdet on the base and merged segmentation; frames where the raw base part is bit-identical, where a replica of the NMS equals the pipeline, and where restricting the cross-class NMS so that new-class masks cannot suppress base masks gives exactly the old run's base masks; base masks lost and their suppressors; lifted detections only in the old run.",
+  "n_lost_masks": 1618,
+  "lost_suppressor_is_new_class": 1618,
+  "lost_suppressor_is_base": 0,
+  "lost_no_suppressor": 0,
+  "n_gained_masks": 0,
+  "frames_frames": 8652,
+  "frames_raw_base_identical": 8652,
+  "frames_raw_new_identical": 8652,
+  "frames_replica_full_equal_pipeline": 8652,
+  "frames_restricted_base_equal_old": 8652,
+  "lifted_only_old": 1547,
+  "lifted_only_new": 0,
+  "lost_by_class_and_suppressor": {
+   "picture <- painting": 495,
+   "box <- tissue box": 321,
+   "box <- crate": 217,
+   "towel <- blanket": 128,
+   "toilet paper <- paper towel": 86,
+   "bag <- suitcase": 68,
+   "bottle <- soap dispenser": 47,
+   "bottle <- jar": 46,
+   "bottle <- container": 43,
+   "trash can <- bucket": 40,
+   "box <- container": 28,
+   "towel <- pillow": 11,
+   "computer tower <- printer": 11,
+   "paper <- paper towel": 10,
+   "trash can <- basket": 9,
+   "bag <- pillow": 8,
+   "towel <- cushion": 5,
+   "computer tower <- monitor": 5,
+   "shoe <- slippers": 4,
+   "trash can <- crate": 4,
+   "trash can <- container": 4,
+   "plate <- bowl": 3,
+   "computer tower <- crate": 3,
+   "picture <- tissue box": 2,
+   "cup <- container": 2,
+   "box <- printer": 2,
+   "bag <- cushion": 2,
+   "trash can <- tissue box": 2,
+   "trash can <- suitcase": 1,
+   "box <- suitcase": 1,
+   "box <- cutting board": 1,
+   "paper <- painting": 1,
+   "cup <- pot": 1,
+   "towel <- paper towel": 1,
+   "paper <- whiteboard eraser": 1,
+   "laptop <- monitor": 1,
+   "box <- whiteboard eraser": 1,
+   "bag <- tissue box": 1,
+   "speaker <- suitcase": 1,
+   "kettle <- pot": 1
+  },
+  "bottle_case_09c1414f1b": "The 3 'neighbour' units: the neighbouring bottle's object (GT obj_286) loses 7 of 66 detections to soap-dispenser masks, its support ratio falls 0.835 -> 0.738 and it is removed; the unchanged 76-detection bottle object is then associated with the unremoved GT bottle instead of being inserted."
+ },
+ "gpu": {
+  "new_prompts_seconds": 37302.6,
+  "frames": 8652,
+  "new_prompts_seconds_per_frame": 4.3114424410540915,
+  "base_prompts_seconds_same_scenes": 19724.5,
+  "base_prompts_seconds_per_frame": 2.2797619047619047,
+  "ratio_new_to_base": 1.8911810185302542,
+  "gpu": "NVIDIA A40; new prompts on GPUs 0, 2 and 3 concurrently (one container each, 10 CPUs); base from notebook 12",
+  "per_scene": {
+   "09c1414f1b": {
+    "gpu_seconds_total": 4632.3,
+    "n_frames": 1071,
+    "mean_seconds_per_frame_excluding_first": 4.373
+   },
+   "5f99900f09": {
+    "gpu_seconds_total": 3065.2,
+    "n_frames": 739,
+    "mean_seconds_per_frame_excluding_first": 4.147
+   },
+   "f3685d06a9": {
+    "gpu_seconds_total": 1107.8,
+    "n_frames": 290,
+    "mean_seconds_per_frame_excluding_first": 3.819
+   },
+   "5942004064": {
+    "gpu_seconds_total": 4843.7,
+    "n_frames": 991,
+    "mean_seconds_per_frame_excluding_first": 4.941
+   },
+   "7bc286c1b6": {
+    "gpu_seconds_total": 1157.7,
+    "n_frames": 299,
+    "mean_seconds_per_frame_excluding_first": 3.868
+   },
+   "c5439f4607": {
+    "gpu_seconds_total": 3858.4,
+    "n_frames": 892,
+    "mean_seconds_per_frame_excluding_first": 4.324
+   },
+   "578511c8a9": {
+    "gpu_seconds_total": 3832.9,
+    "n_frames": 873,
+    "mean_seconds_per_frame_excluding_first": 4.389
+   },
+   "b0a08200c9": {
+    "gpu_seconds_total": 3366.3,
+    "n_frames": 757,
+    "mean_seconds_per_frame_excluding_first": 4.446
+   },
+   "c50d2d1d42": {
+    "gpu_seconds_total": 3616.9,
+    "n_frames": 909,
+    "mean_seconds_per_frame_excluding_first": 3.978
+   },
+   "f3d64c30f8": {
+    "gpu_seconds_total": 4014.9,
+    "n_frames": 937,
+    "mean_seconds_per_frame_excluding_first": 4.318
+   },
+   "f2dc06b1d2": {
+    "gpu_seconds_total": 2258.3,
+    "n_frames": 556,
+    "mean_seconds_per_frame_excluding_first": 4.06
+   },
+   "3f15a9266d": {
+    "gpu_seconds_total": 1548.2,
+    "n_frames": 338,
+    "mean_seconds_per_frame_excluding_first": 4.577
+   }
+  }
+ }
+}

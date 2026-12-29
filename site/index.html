@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putting small objects back into a 3D scene graph</title>
+<meta name="description" content="A pipeline and benchmark for finding small objects in posed RGB-D frames and inserting them into a 3D scene graph, evaluated on ScanNet++ iPhone scans.">
+<meta name="author" content="Nikolai Borovets">
+<link rel="canonical" href="https://nikborovets.github.io/scene-graph-c/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <h1>Putting small objects back into a 3D scene graph</h1>
+  <p class="lead">A robot that has to fetch a cup needs to know which table or shelf the cup is on. A scene graph stores this: rooms hold furniture, and furniture holds small objects. Small objects move often, so this part of the graph is the first to go out of date. This project takes small objects out of such a graph, then checks whether a pipeline can find them again in an iPhone scan and put them back in the right place.</p>
+  <p><strong>Result in short.</strong> On 40 rooms that were not used for tuning, the pipeline finds about 1 in 4 of the removed objects with SAM 3 and 1 in 6 with Grounding DINO + SAM 2.1. On two smaller held-out sets it finds fewer. Most of what it adds does not match a removed object; part of this appears to come from real objects that have no label. Neither model is shown to be better in F1. <a href="#results">See the results</a> and <a href="#limits">what limits them</a>.</p>
+  <p class="note">Nikolai Borovets, 2026. Subproject C of DTL Track D, “Living Scene Graphs”.</p>
+  <nav aria-label="Project links">
+    <a class="main-link" href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/report.md">Read the report</a>
+    <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/slides/scene-graph-c-slides.pdf">Slides (PDF)</a>
+    <a href="https://github.com/nikborovets/scene-graph-c">Code</a>
+    <a href="https://github.com/nikborovets/scene-graph-c/tree/HEAD/docs/notebook">Experiment notebooks</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap" id="toy" aria-labelledby="toy-h">
+  <h2 id="toy-h">Try the task on a toy room</h2>
+  <p>Take objects out of the graph, then run the toy pipeline. The room itself never changes: the benchmark edits the graph, not the recording.</p>
+
+  <div class="toy">
+    <p class="toy-flag"><strong>Toy example, not results.</strong> The room is invented and every outcome is scripted. The failures shown are of kinds the report describes.</p>
+    <div class="toy-controls" id="toy-controls" hidden>
+      <fieldset>
+        <legend>Masks</legend>
+        <label><input type="radio" name="masks" value="perfect"> Perfect</label>
+        <label><input type="radio" name="masks" value="imperfect" checked> Imperfect</label>
+      </fieldset>
+      <div class="buttons">
+        <button type="button" id="b-random">Remove two at random</button>
+        <button type="button" id="b-run" class="primary">Run toy pipeline</button>
+        <button type="button" id="b-reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="toy-body">
+      <figure class="room">
+        <figcaption>The room</figcaption>
+        <svg viewBox="0 0 640 330" role="img" aria-label="Drawing of an invented office and kitchen: a desk with a book, a sheet of paper, a laptop and a mouse; a shelf with headphones and a box; a kitchen counter with a cup, a kettle and a toaster.">
+          <g class="walls"><path d="M8 300H632M424 24V300"/></g>
+          <g class="room-names"><text x="12" y="28">office</text><text x="438" y="28">kitchen</text></g>
+          <g class="furniture">
+            <path d="M20 200h236v12H20zM32 212h10v88H32zM234 212h10v88h-10z"/>
+            <path d="M280 84h122v216H280zM288 92v60h106V92zM288 160v62h106v-62zM288 230v62h106v-62z" fill-rule="evenodd"/>
+            <path d="M438 205h190v12H438zM446 217h174v83H446z"/>
+          </g>
+          <g class="furniture-names"><text x="138" y="238">desk</text><text x="341" y="76">shelf</text><text x="533" y="264">counter</text></g>
+          <g class="obj" data-id="book"><rect class="hit" x="28" y="160" width="50" height="42"/><path d="M34 188h40v12H34zM34 194h40"/><text x="54" y="180">book</text></g>
+          <g class="obj" data-id="paper"><path d="M92 196h38v4H92z"/><text x="111" y="188">paper</text></g>
+          <g class="obj" data-id="laptop"><rect class="hit" x="144" y="138" width="50" height="62"/><path d="M150 166h38v28h-38zM144 194h50v6h-50z"/><text x="169" y="158">laptop</text></g>
+          <g class="obj" data-id="mouse"><rect class="hit" x="206" y="160" width="46" height="42"/><path d="M216 200v-3a11 7 0 0 1 22 0v3z"/><text x="227" y="184">mouse</text></g>
+          <g class="obj" data-id="headphones"><rect class="hit" x="288" y="92" width="106" height="60"/><path d="M324 150v-10a17 17 0 0 1 34 0v10h-9v-11h4a12 12 0 0 0-24 0h4v11z"/><text class="tight" x="341" y="112">headphones</text></g>
+          <g class="obj" data-id="box"><rect class="hit" x="288" y="160" width="106" height="62"/><path d="M322 194h38v28h-38zM322 202h38"/><text x="341" y="186">box</text></g>
+          <g class="obj" data-id="cup"><rect class="hit" x="442" y="160" width="42" height="45"/><path d="M452 187h18v18h-18zM470 191h6v8h-6"/><text x="463" y="179">cup</text></g>
+          <g class="obj" data-id="kettle"><rect class="hit" x="496" y="142" width="54" height="63"/><path d="M508 205l4-28h20l4 28zM534 181h9v14h-7M516 177v-5h12v5"/><text x="523" y="164">kettle</text></g>
+          <g class="obj" data-id="toaster"><rect class="hit" x="562" y="156" width="64" height="49"/><path d="M572 205v-16q0-5 5-5h34q5 0 5 5v16zM582 184v-4h24v4"/><text x="594" y="174">toaster</text></g>
+        </svg>
+        <ul class="key" aria-label="Key">
+          <li class="k-in">in the graph</li><li class="k-removed">removed or missed</li><li class="k-back">put back</li><li class="k-extra">extra</li>
+        </ul>
+      </figure>
+      <div id="log" class="log" role="status"></div>
+      <div class="graph">
+        <h3>The graph</h3>
+        <div id="tree"><p>This part needs JavaScript. Without it, picture a list: the desk has a book, a laptop and a mouse <em>on</em> it, and the shelf has headphones and a box <em>in</em> it. Delete two entries and ask a program to restore them from the scan alone.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="scoring" aria-labelledby="score-h">
+  <h2 id="score-h">What counts as found</h2>
+  <p>In each scene, about 25% of the small objects (largest side under 0.5 m) are removed at random. This is done in three rounds with different random choices. A removed object counts as found when the pipeline inserts a node of the <strong>same class</strong> (cup and mug count as one) with its <strong>centre within 0.25 m</strong> of the true centre. Matching is one to one.</p>
+  <p><strong>Recall</strong> is the share of removed objects that were found, including objects of classes the detectors were never asked for. <strong>Precision</strong> is the share of inserted nodes that match a removed object. Any other insertion is a false positive, even if it is a real object that the dataset does not label.</p>
+</section>
+
+<section class="wrap" id="pipeline" aria-labelledby="pipe-h">
+  <h2 id="pipe-h">The pipeline</h2>
+  <p>Two segmenters feed the same 3D stages: SAM 3, and Grounding DINO with SAM 2.1. Each has its own tuned settings.</p>
+  <ol class="steps">
+    <li>
+      <svg viewBox="0 0 96 64" aria-hidden="true"><path class="l" d="M12 8h72v48H12zM12 44h72"/><path class="a" d="M42 44V28h16v16zM58 32h6v7h-6"/></svg>
+      <div><h3>Segment</h3><p>Outline objects of 24 classes in every frame with a COLMAP camera pose (about one video frame in ten, or fewer).</p></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 96 64" aria-hidden="true"><path class="l" d="M8 24h16v16H8zM24 32L68 12M24 32l44 20"/><g class="p"><circle cx="66" cy="22" r="2.4"/><circle cx="72" cy="28" r="2.4"/><circle cx="66" cy="34" r="2.4"/><circle cx="74" cy="38" r="2.4"/><circle cx="67" cy="44" r="2.4"/><circle cx="80" cy="32" r="2.4"/></g></svg>
+      <div><h3>Lift</h3><p>Turn each mask into 3D points, using the phone’s LiDAR depth and the camera pose.</p></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 96 64" aria-hidden="true"><path class="l" d="M10 14h18v14H10zM14 36h18v14H14zM38 32h14m-5-5l5 5-5 5"/><path class="a" d="M64 22h22v20H64z"/></svg>
+      <div><h3>Fuse</h3><p>Merge detections of one object across frames. Drop objects detected in too few of the frames that should show them.</p></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 96 64" aria-hidden="true"><circle class="l d" cx="38" cy="32" r="24"/><circle class="l" cx="38" cy="32" r="5"/><circle class="a" cx="78" cy="32" r="5"/></svg>
+      <div><h3>Associate</h3><p>Compare with the objects still in the graph. An object close to a node of its class is already known; the rest are new.</p></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 96 64" aria-hidden="true"><path class="l" d="M8 32h34M13 32v22M37 32v22M56 12h32v42H56z"/><path class="a" d="M18 20h14v12H18zM65 42h14v12H65z"/></svg>
+      <div><h3>Attach</h3><p>Decide which piece of furniture holds the new object, and whether it is <em>on</em> it or <em>in</em> it.</p></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 96 64" aria-hidden="true"><path class="l" d="M48 18L22 44M48 18v26"/><path class="a" d="M48 18l26 26"/><g class="l f"><circle cx="48" cy="14" r="6"/><circle cx="22" cy="48" r="6"/><circle cx="48" cy="48" r="6"/></g><circle class="a" cx="74" cy="48" r="6"/></svg>
+      <div><h3>Insert</h3><p>Add the node and its edge to the graph, then score it against the objects that were removed.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap" id="results" aria-labelledby="res-h">
+  <h2 id="res-h">Results</h2>
+  <p>The settings were chosen on three scenes and frozen before the held-out scenes were run. Scores fall sharply on new rooms, and <strong>no difference in F1 between the two models is resolved</strong>. All numbers on this page are those of version 1. A later version 2 of the SAM 3 pipeline is described in <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/notebook/17-class-agnostic-detector.md">notebook 17</a>.</p>
+
+  <div class="scroll" role="region" aria-label="Table: recall, precision and F1 on all scene sets" tabindex="0">
+  <table class="results">
+    <caption>Scores pooled over the scenes of each set and the three rounds</caption>
+    <colgroup><col></colgroup><colgroup span="3"></colgroup><colgroup span="3"></colgroup>
+    <thead>
+      <tr><th scope="col" rowspan="2">Scenes</th><th scope="colgroup" colspan="3"><i class="m sam"></i>SAM 3</th><th scope="colgroup" colspan="3"><i class="m gd"></i>Grounding DINO + SAM 2.1</th></tr>
+      <tr><th scope="col">Recall</th><th scope="col">Prec.</th><th scope="col">F1</th><th scope="col">Recall</th><th scope="col">Prec.</th><th scope="col">F1</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">3 selection scenes <span>used for tuning, 63 removed objects</span></th><td>0.492</td><td>0.214</td><td>0.298</td><td>0.413</td><td>0.313</td><td>0.356</td></tr>
+      <tr><th scope="row"><strong>2 held-out scenes</strong> <span>main test, 105 removed objects</span></th><td>0.200</td><td>0.175</td><td>0.187</td><td>0.105</td><td>0.314</td><td>0.157</td></tr>
+      <tr><th scope="row">5 more held-out scenes <span>159 removed objects</span></th><td>0.138</td><td>0.079</td><td>0.101</td><td>0.107</td><td>0.104</td><td>0.105</td></tr>
+      <tr><th scope="row">40 more held-out scenes <span>858 removed objects</span></th><td>0.237</td><td>0.133</td><td>0.170</td><td>0.162</td><td>0.224</td><td>0.188</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">An object removed in two rounds counts twice. The 5 scenes had been partly looked at before the runs. The on/in edges of the 40 scenes come from an automatic rule and were not checked beforehand. One of the 40 scenes holds 22% of their removed objects. Resampling the 40 scenes gives 95% intervals for recall of 0.15 to 0.35 (SAM 3) and 0.10 to 0.27 (Grounding DINO + SAM 2.1), and for precision of 0.10 to 0.17 and 0.18 to 0.28. These intervals were computed after the results were known.</p>
+  <p>On the 40 scenes, at these frozen settings, SAM 3 finds more of the removed objects, and a larger share of what Grounding DINO + SAM 2.1 inserts is correct. Part of that is where each model’s thresholds were set, not only the models themselves.</p>
+  <p>When an object is found, it is attached to the right furniture in 92% (SAM 3) and 94% (Grounding DINO + SAM 2.1) of cases on the 40 scenes, or 85% and 88% after an audit of the reference relations by AI agents. The reference relations come from the same geometric rule and the same mesh, so this is agreement with the rule, not relation inference from images.</p>
+
+  <figure class="plot">
+    <h3>With ground-truth masks, the same 3D stages score much higher</h3>
+    <a href="figures/selection_vs_heldout.png"><img src="figures/selection_vs_heldout.png" width="1840" height="890" loading="lazy" alt="F1 per scene for both models, with real and with ground-truth masks. SAM 3: 0.30, 0.38 and 0.23 on selection scenes, 0.18 and 0.19 held out; with ground-truth masks 0.88, 1.00, 1.00, 0.99 and 0.69. Grounding DINO + SAM 2.1: 0.50, 0.44, 0.15, 0.23 and 0.10; with ground-truth masks 0.62, 0.67, 0.91, 0.74 and 0.52."></a>
+    <figcaption>Filled: the real pipeline. Open: the same later stages, fed ground-truth masks. The gap is not due to mask quality alone. Ground-truth masks never show an unlabelled object, which helps precision. They also cover classes outside the 24, which the real models are never asked for, which helps recall. F1 is averaged over the three rounds here, so it differs slightly from the table.</figcaption>
+  </figure>
+
+  <figure class="plot">
+    <h3>The two models lose objects at different stages</h3>
+    <a href="figures/stage_loss.png"><img src="figures/stage_loss.png" width="1998" height="931" loading="lazy" alt="Share of removed objects lost at each stage, per scene. SAM 3 loses most in fusion and, on the held-out scenes, about a third before any mask. Grounding DINO + SAM 2.1 loses most before any mask, up to 65 of 69 on one held-out scene."></a>
+    <figcaption>Most misses of Grounding DINO + SAM 2.1 have no usable mask above its score threshold. SAM 3 has one more often, but then loses many objects in fusion, which includes the filter on how often an object is detected.</figcaption>
+  </figure>
+
+  <figure class="plot">
+    <h3>Objects seen in few frames are rarely found</h3>
+    <a href="figures/held_out_frames_visible.png"><img src="figures/held_out_frames_visible.png" width="1998" height="806" loading="lazy" alt="Recall on held-out scenes by number of frames in which the object is visible. SAM 3, all held-out scenes: 13 of 146 at five frames or fewer, 22 of 173 at 6 to 25, 211 of 803 above 25. Grounding DINO + SAM 2.1: 0 of 146, 11 of 173, 156 of 803."></a>
+    <figcaption>A frame counts when the object covers at least 50 depth pixels in it. Few views explain only part of the loss. Even objects seen in more than 25 frames are found about a quarter (SAM 3) or a fifth (Grounding DINO + SAM 2.1) of the time.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" id="limits" aria-labelledby="lim-h">
+  <h2 id="lim-h">What limits these numbers</h2>
+  <p>The shares in the next two parts come from an audit done after the results were known. Where images had to be judged, AI agents did it.</p>
+
+  <h3>Why objects are missed</h3>
+  <div class="scroll" role="region" aria-label="Table: causes of misses on the 40 scenes" tabindex="0">
+  <table class="causes">
+    <caption>Share of all misses on the 40 scenes, rounded</caption>
+    <thead><tr><th scope="col">Cause</th><th scope="col">SAM 3<br><span>655 misses</span></th><th scope="col">Grounding DINO + SAM 2.1<br><span>719 misses</span></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Class not among the 24 the detectors look for</th><td>42%</td><td>38%</td></tr>
+      <tr><th scope="row">Masks exist, but score below the threshold</th><td>18%</td><td>43%</td></tr>
+      <tr><th scope="row">Detected in too small a share of the expected frames</th><td>22%</td><td>4%</td></tr>
+      <tr><th scope="row">No fused object holds three of its masks</th><td>10%</td><td>4%</td></tr>
+      <tr><th scope="row">No mask of the class at any score</th><td>3%</td><td>8%</td></tr>
+      <tr><th scope="row">Never visible</th><td>2%</td><td>3%</td></tr>
+      <tr><th scope="row">Merged, wrong class, absorbed or misplaced</th><td>4%</td><td>1%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Of the removed objects whose class is on the list and that are visible in at least three frames, the pipeline finds 36% (SAM 3) and 25% (Grounding DINO + SAM 2.1).</p>
+
+  <h3>Why precision looks low</h3>
+  <p>Much of the low precision appears to come from incomplete labels and from a size mismatch in our own test. The agents judged the false positives on the 40 scenes without control items, so these shares may be too high:</p>
+  <ul>
+    <li><strong>Small real objects without a label:</strong> 64% (SAM 3) and 38% (Grounding DINO + SAM 2.1).</li>
+    <li><strong>Real objects of 0.5 m or more:</strong> another 16% and 22%. Our definition of a small object excludes them, but the pipeline does not filter them. Filtering by size raises precision from 0.133 to 0.151 and from 0.224 to 0.291.</li>
+    <li><strong>Labelled as another object,</strong> often one that was never removed: 11% and 19%.</li>
+  </ul>
+  <p>Counting only the small unlabelled objects as correct, precision on the 40 scenes would be about 0.69 and 0.52 instead of 0.133 and 0.224. Read these as upper estimates: they ignore whether the class is right, and the only human check covered 40 of the 767 judged items, by the author.</p>
+  <p>The test design lowers precision too. Only a quarter of the objects are removed, so there are few correct insertions to make, while unlabelled objects anywhere in the room can still count against the pipeline.</p>
+
+  <h3>How far the settings can be trusted</h3>
+  <p>Only partly. Six settings per model were picked from 1,440 (SAM 3) and 1,200 (Grounding DINO + SAM 2.1) combinations on only three scenes, so the scores on those scenes are optimistic. Some choices, such as scoring cup and mug as one class, were made after seeing results there. When the settings are picked on two of the three scenes, mean F1 on the third is 0.219 and 0.259, against 0.304 and 0.364 for the final settings, which were picked with that scene included. Re-tuning the two main thresholds on 20 of the 40 scenes would gain at most 0.03 F1, so it would not close the gap. Looser thresholds raise recall but cost precision: on those 20 scenes SAM 3 goes from recall 0.31 at precision 0.11 to 0.54 at 0.05. The list of 24 classes came from label counts over all 50 scenes, including the held-out ones. More in the report: <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/report.md#how-much-was-tuned">how much was tuned</a>.</p>
+
+  <h3>What the benchmark does not test</h3>
+  <ul>
+    <li><strong>Real change.</strong> Removed objects are still in the recording, so this measures finding, placing and attaching objects again, not noticing that a room has changed.</li>
+    <li><strong>Live mapping.</strong> Camera poses come from offline reconstruction (COLMAP), and the on/in step reads the laser-scan mesh of the furniture and of the objects still in the graph.</li>
+    <li><strong>Fine differences.</strong> The main test rests on two held-out scenes. Differences of one or two objects there cannot be resolved.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap" id="credits">
+  <h2>Data, models and credits</h2>
+  <p>The scans are from <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/">ScanNet++</a>, used for non-commercial research under its <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf">terms of use</a>. This page contains no ScanNet++ images, depth, meshes or point clouds. Its plots show scores and counts computed from the project’s runs, and its drawings are original.</p>
+  <p>Chandan Yeshwanth, Yueh-Cheng Liu, Matthias Nießner and Angela Dai. <cite>ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes.</cite> ICCV 2023.</p>
+  <details>
+    <summary>BibTeX for ScanNet++</summary>
+    <pre tabindex="0"><code>@inproceedings{yeshwanthliu2023scannetpp,
+  title     = {ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes},
+  author    = {Yeshwanth, Chandan and Liu, Yueh-Cheng and Nie{\ss}ner, Matthias and Dai, Angela},
+  booktitle = {Proceedings of the International Conference on Computer Vision ({ICCV})},
+  year      = {2023}
+}</code></pre>
+  </details>
+  <p>Models: <a href="https://github.com/facebookresearch/sam3">SAM 3</a> (SAM Materials, Meta, used under the SAM License), <a href="https://github.com/IDEA-Research/GroundingDINO">Grounding DINO</a> and <a href="https://github.com/facebookresearch/sam2">SAM 2.1</a>.</p>
+  <p>The author set the direction, made or approved many of the main decisions and checked samples of the results by hand. Claude Code was used as a coding agent: it wrote and ran the code and the experiments and drafted the texts. <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/ai_usage.md">Details on AI use</a>.</p>
+  <p>Every result here is taken from the <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/report.md">report</a>, which has the full tables and definitions. © 2026 Nikolai Borovets. The code is under the <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/LICENSE">MIT licence</a>.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

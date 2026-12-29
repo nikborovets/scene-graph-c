@@ -1,0 +1,15 @@
+{
+  "fraction": 0.25,
+  "seeds": [0, 1, 2],
+  "taus": [0.1, 0.25, 0.5],
+  "duplicate_gate": 0.25,
+  "size_edges": [0.0010222937894161527, 0.005636487689822932],
+  "size_edges_scenes": ["cc5237fd77", "0d2ee665be", "9071e139d9"],
+  "size_edges_n_things": 167,
+  "notes": [
+    "Frozen benchmark settings (D-3): remove 25 % of the GT thing nodes, seeds 0, 1, 2, tau in metres.",
+    "duplicate_gate 0.25 is fixed (D-9) and independent of the association gate g of a run; null would mean that the duplicate gate follows g.",
+    "size_edges are the 1/3 and 2/3 quantiles (m^3) of the GT AABB volume of the 167 thing nodes of the GT graphs of cc5237fd77 (28), 0d2ee665be (48) and 9071e139d9 (91), from benchmark.size_edges_from_graphs, computed in the project's Docker container from /outputs/gt_graphs/<scene>.json. small < 0.00102 <= medium < 0.00564 <= large.",
+    "Real segmenters (sam3, gdino_sam2): the segdet settings (min_score, same_class_nms_iou, cross_class_nms_iou, min_mask_px) are NOT frozen here; they are PipelineConfig defaults (0.3, 0.5, 0.7, 20) that a run records in its manifest. The GT labels are mapped to the vocabulary classes of configs/vocabulary.json (gt_class_map) for real segmenters only; in-vocabulary recall (recall_in_vocab) is reported in addition to recall over all removed things."
+  ]
+}

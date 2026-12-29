@@ -1,0 +1,456 @@
+{
+ "version": "n14 (post hoc, notebook 14)",
+ "frozen": "NOT a frozen vocabulary: post hoc experiment of notebook 14 (2026-12-15)",
+ "source": "base: configs/vocabulary.json version 2 (24 classes, unchanged); added: ScanNet++ top100_instance.txt classes that are not anchors, not excluded by label and not covered by the base, with gt_labels from map_benchmark.csv (instance_map_to); see scripts/build_vocabulary_n14.py",
+ "class_merges": {
+  "mug": "cup"
+ },
+ "anchors": [
+  "table",
+  "desk",
+  "shelf",
+  "cabinet",
+  "bed",
+  "sofa",
+  "kitchen counter"
+ ],
+ "classes": [
+  {
+   "name": "trash can",
+   "prompt": "trash can",
+   "gt_labels": [
+    "trash can"
+   ]
+  },
+  {
+   "name": "box",
+   "prompt": "box",
+   "gt_labels": [
+    "box",
+    "cardboard box",
+    "carton"
+   ]
+  },
+  {
+   "name": "bottle",
+   "prompt": "bottle",
+   "gt_labels": [
+    "bottle",
+    "bottles",
+    "soap bottle",
+    "spray bottle",
+    "shampoo bottle",
+    "detergent bottle",
+    "bottle spray",
+    "chemical bottle"
+   ]
+  },
+  {
+   "name": "book",
+   "prompt": "book",
+   "gt_labels": [
+    "book",
+    "books",
+    "notebook",
+    "piano book"
+   ]
+  },
+  {
+   "name": "paper",
+   "prompt": "paper",
+   "gt_labels": [
+    "paper",
+    "papers"
+   ]
+  },
+  {
+   "name": "keyboard",
+   "prompt": "keyboard",
+   "gt_labels": [
+    "keyboard"
+   ]
+  },
+  {
+   "name": "mouse",
+   "prompt": "mouse",
+   "gt_labels": [
+    "mouse"
+   ]
+  },
+  {
+   "name": "telephone",
+   "prompt": "telephone",
+   "gt_labels": [
+    "telephone",
+    "phone",
+    "smartphone"
+   ]
+  },
+  {
+   "name": "picture",
+   "prompt": "picture",
+   "gt_labels": [
+    "picture",
+    "poster",
+    "photo frame",
+    "frame"
+   ]
+  },
+  {
+   "name": "bag",
+   "prompt": "bag",
+   "gt_labels": [
+    "bag",
+    "cosmetic bag",
+    "paper bag",
+    "duffle bag",
+    "tote bag",
+    "delivery bag"
+   ]
+  },
+  {
+   "name": "backpack",
+   "prompt": "backpack",
+   "gt_labels": [
+    "backpack"
+   ]
+  },
+  {
+   "name": "towel",
+   "prompt": "towel",
+   "gt_labels": [
+    "towel",
+    "towels",
+    "kitchen towel"
+   ]
+  },
+  {
+   "name": "cup",
+   "prompt": "cup",
+   "gt_labels": [
+    "cup"
+   ]
+  },
+  {
+   "name": "mug",
+   "prompt": "mug",
+   "gt_labels": [
+    "mug"
+   ]
+  },
+  {
+   "name": "toilet paper",
+   "prompt": "toilet paper",
+   "gt_labels": [
+    "toilet paper",
+    "toilet paper roll",
+    "toilet paper rolls"
+   ]
+  },
+  {
+   "name": "power strip",
+   "prompt": "power strip",
+   "gt_labels": [
+    "power strip"
+   ]
+  },
+  {
+   "name": "computer tower",
+   "prompt": "computer tower",
+   "gt_labels": [
+    "computer tower"
+   ]
+  },
+  {
+   "name": "plate",
+   "prompt": "plate",
+   "gt_labels": [
+    "plate",
+    "plates"
+   ]
+  },
+  {
+   "name": "laptop",
+   "prompt": "laptop",
+   "gt_labels": [
+    "laptop"
+   ]
+  },
+  {
+   "name": "headphones",
+   "prompt": "headphones",
+   "gt_labels": [
+    "headphone",
+    "headphones"
+   ]
+  },
+  {
+   "name": "plant",
+   "prompt": "plant",
+   "gt_labels": [
+    "plant",
+    "plant pot"
+   ]
+  },
+  {
+   "name": "speaker",
+   "prompt": "speaker",
+   "gt_labels": [
+    "speaker",
+    "portable speaker",
+    "bluetooth speaker"
+   ]
+  },
+  {
+   "name": "shoe",
+   "prompt": "shoe",
+   "gt_labels": [
+    "shoe",
+    "shoes"
+   ]
+  },
+  {
+   "name": "kettle",
+   "prompt": "kettle",
+   "gt_labels": [
+    "kettle",
+    "water kettle"
+   ]
+  },
+  {
+   "name": "monitor",
+   "prompt": "monitor",
+   "gt_labels": [
+    "monitor"
+   ]
+  },
+  {
+   "name": "blanket",
+   "prompt": "blanket",
+   "gt_labels": [
+    "blanket"
+   ]
+  },
+  {
+   "name": "jacket",
+   "prompt": "jacket",
+   "gt_labels": [
+    "jacket"
+   ]
+  },
+  {
+   "name": "pillow",
+   "prompt": "pillow",
+   "gt_labels": [
+    "pillow"
+   ]
+  },
+  {
+   "name": "suitcase",
+   "prompt": "suitcase",
+   "gt_labels": [
+    "suitcase"
+   ]
+  },
+  {
+   "name": "crate",
+   "prompt": "crate",
+   "gt_labels": [
+    "crate",
+    "beverage crate"
+   ]
+  },
+  {
+   "name": "rack",
+   "prompt": "rack",
+   "gt_labels": [
+    "rack"
+   ]
+  },
+  {
+   "name": "printer",
+   "prompt": "printer",
+   "gt_labels": [
+    "printer"
+   ]
+  },
+  {
+   "name": "painting",
+   "prompt": "painting",
+   "gt_labels": [
+    "painting"
+   ]
+  },
+  {
+   "name": "bucket",
+   "prompt": "bucket",
+   "gt_labels": [
+    "bucket"
+   ]
+  },
+  {
+   "name": "cushion",
+   "prompt": "cushion",
+   "gt_labels": [
+    "cushion",
+    "bench cushion"
+   ]
+  },
+  {
+   "name": "basket",
+   "prompt": "basket",
+   "gt_labels": [
+    "basket"
+   ]
+  },
+  {
+   "name": "shoe rack",
+   "prompt": "shoe rack",
+   "gt_labels": [
+    "shoe rack"
+   ]
+  },
+  {
+   "name": "file folder",
+   "prompt": "file folder",
+   "gt_labels": [
+    "file folder"
+   ]
+  },
+  {
+   "name": "coat hanger",
+   "prompt": "coat hanger",
+   "gt_labels": [
+    "coat hanger"
+   ]
+  },
+  {
+   "name": "table lamp",
+   "prompt": "table lamp",
+   "gt_labels": [
+    "table lamp"
+   ]
+  },
+  {
+   "name": "container",
+   "prompt": "container",
+   "gt_labels": [
+    "container"
+   ]
+  },
+  {
+   "name": "slippers",
+   "prompt": "slippers",
+   "gt_labels": [
+    "slippers",
+    "slipper"
+   ]
+  },
+  {
+   "name": "cutting board",
+   "prompt": "cutting board",
+   "gt_labels": [
+    "cutting board"
+   ]
+  },
+  {
+   "name": "paper towel",
+   "prompt": "paper towel",
+   "gt_labels": [
+    "paper towel"
+   ]
+  },
+  {
+   "name": "pot",
+   "prompt": "pot",
+   "gt_labels": [
+    "pot"
+   ]
+  },
+  {
+   "name": "clock",
+   "prompt": "clock",
+   "gt_labels": [
+    "clock"
+   ]
+  },
+  {
+   "name": "pan",
+   "prompt": "pan",
+   "gt_labels": [
+    "pan"
+   ]
+  },
+  {
+   "name": "jar",
+   "prompt": "jar",
+   "gt_labels": [
+    "jar"
+   ]
+  },
+  {
+   "name": "soap dispenser",
+   "prompt": "soap dispenser",
+   "gt_labels": [
+    "soap dispenser"
+   ]
+  },
+  {
+   "name": "binder",
+   "prompt": "binder",
+   "gt_labels": [
+    "binder"
+   ]
+  },
+  {
+   "name": "bowl",
+   "prompt": "bowl",
+   "gt_labels": [
+    "bowl"
+   ]
+  },
+  {
+   "name": "tissue box",
+   "prompt": "tissue box",
+   "gt_labels": [
+    "tissue box"
+   ]
+  },
+  {
+   "name": "whiteboard eraser",
+   "prompt": "whiteboard eraser",
+   "gt_labels": [
+    "whiteboard eraser"
+   ]
+  },
+  {
+   "name": "toilet brush",
+   "prompt": "toilet brush",
+   "gt_labels": [
+    "toilet brush"
+   ]
+  },
+  {
+   "name": "stapler",
+   "prompt": "stapler",
+   "gt_labels": [
+    "stapler"
+   ]
+  },
+  {
+   "name": "marker",
+   "prompt": "marker",
+   "gt_labels": [
+    "marker"
+   ]
+  }
+ ],
+ "notes": [
+  "prompt: the text given to SAM 3 (one call per class) and to Grounding DINO (one joint prompt, anchors appended and discarded).",
+  "gt_labels: lower-cased raw ScanNet++ labels counted as this class (class-aware matching); GT things with other labels are out of the vocabulary: recall is reported over in-vocabulary removed things (main) and over all removed things.",
+  "cup and mug stay two prompts (both models are prompted with both words) and two entries here, but are ONE scored class (version 2, 2026-12-14, before any freeze and any evaluation run): class_merges {mug: cup} maps the label of a stored detection (applied in segdet.convert_frame before the same-class NMS) and the GT class of a mug thing (classes.build_gt_class_map) to cup. Reason: cup vs mug is an annotator-level distinction (Grounding DINO calls the f9f95681fd cup 'mug' in 131 of 148 frames). Nothing else is merged.",
+  "class_merges: {source class: scored class}; both are class names of this file, the target is not itself a source (no chains). The merges are part of the segdet config (SegDetParams.class_merges), hence of the run hash and the detection key of real-segmenter runs.",
+  "Synonym-map audit (2026-12-14, before the freeze and any evaluation run; coordinator's condition). Declared rules: a class pair is scored as one class only if a model gives the other label to >= 30 % of a class's correctly located masks (score >= 0.2, IoU >= 0.5, >= 20 instance-frames from >= 2 GT instances, scenes cc5237fd77, acd95847c5, f9f95681fd) AND the names are near-synonyms or an everyday subtype (eligible pairs declared in advance: cup/mug, bag/backpack). Result: only cup/mug is merged; bag/backpack is untestable (1 backpack, no bag; SAM 3 calls that backpack 'bag' in 69 % of frames); the other confusions (paper/book, power strip/speaker, box/computer tower, headphones/speaker) are model errors and stay class errors. GT side, over the raw labels of the three scenes and the five stretch scenes: 'piano book' -> book and 'delivery bag' -> bag added (clear subtypes, 1 instance each, stretch scenes only); flour bag, cereal box and tissue box were not added (packaged goods); 'carton' and 'cardboard' (-> box) are kept as frozen but flagged, since neither occurs in the development or rule-check scenes and neither crop was checked.",
+  "n14: classes after the 24 base classes are the dataset-level additions of notebook 14 (post hoc)."
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "scene": "5eb31827b7",
+ "checked": [
+  "obj_64",
+  "obj_56",
+  "obj_72",
+  "obj_32",
+  "obj_33",
+  "obj_29",
+  "obj_27",
+  "obj_26",
+  "obj_59",
+  "obj_60",
+  "obj_22",
+  "obj_13",
+  "obj_51",
+  "obj_49",
+  "obj_25",
+  "obj_58",
+  "obj_47"
+ ],
+ "corrections": [
+  {
+   "thing": "obj_56",
+   "parent": "obj_24",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  }
+ ],
+ "uncertain": []
+}

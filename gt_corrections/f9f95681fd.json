@@ -1,0 +1,41 @@
+{
+ "scene": "f9f95681fd",
+ "checked": [
+  "obj_35",
+  "obj_24",
+  "obj_25",
+  "obj_27",
+  "obj_28",
+  "obj_30",
+  "obj_31",
+  "obj_32",
+  "obj_33",
+  "obj_34",
+  "obj_37",
+  "obj_38",
+  "obj_39",
+  "obj_40",
+  "obj_41",
+  "obj_43",
+  "obj_44",
+  "obj_45",
+  "obj_2",
+  "obj_21",
+  "obj_22"
+ ],
+ "corrections": [
+  {
+   "thing": "obj_27",
+   "parent": "obj_10",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  },
+  {
+   "thing": "obj_28",
+   "parent": "obj_10",
+   "relation": "on",
+   "reason": "agent-judged check: on edge"
+  }
+ ],
+ "uncertain": []
+}
