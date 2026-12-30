@@ -126,8 +126,10 @@ Commit hashes and `rev…` tags in the documents refer to the private developmen
 
 ## Data and licences
 
-- **ScanNet++ is not included.** There are no scans, images, depth, meshes, poses, masks or annotation files here. The repository does hold results derived from the dataset: scene and object ids, class labels and label counts, room sizes, scores, results and audit verdicts per object, and corrections of on/in relations made in this project by AI agents (`gt_corrections/`). [NOTICE](NOTICE) lists them. Get the data from the [ScanNet++ site](https://scannetpp.mlsg.cit.tum.de/scannetpp/) under its [terms of use](https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf): non-commercial research and education only, no sharing with people who have not signed them.
+- **ScanNet++ is not included.** There are no ScanNet++ scans, images, depth, meshes, poses, masks or annotation files here. The repository does hold results derived from the dataset: scene and object ids, class labels and label counts, room sizes, scores, results and audit verdicts per object, and corrections of on/in relations made in this project by AI agents (`gt_corrections/`). [NOTICE](NOTICE) lists them. Get the data from the [ScanNet++ site](https://scannetpp.mlsg.cit.tum.de/scannetpp/) under its [terms of use](https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf): non-commercial research and education only, no sharing with people who have not signed them.
 - **Model weights are not included** and keep their own licences ([list](docs/REPRODUCE.md#32-model-weights)). This work uses SAM 3 (SAM Materials, Meta) under the SAM License.
+- **One room of ARKitScenes** (Apple) is included for the 3D view on the project page, in [site/room/](site/room/). It is not under the MIT licence: non-commercial use only, under [Apple's licence](site/room/LICENSE-ARKITSCENES.txt). None of the results use it.
+- **The Rerun web viewer** in [site/rerun/](site/rerun/) is under MIT or Apache-2.0.
 - **The source code** is under the [MIT licence](LICENSE).
 
 ## Use of AI

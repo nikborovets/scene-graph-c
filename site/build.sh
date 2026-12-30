@@ -7,7 +7,8 @@ out=build/site
 
 rm -rf "$out"
 mkdir -p "$out/figures"
-cp site/index.html site/style.css site/site.js "$out/"
+cp site/index.html site/style.css site/site.js site/room3d.js site/room3d-rerun.js "$out/"
+cp -R site/room site/rerun "$out/" # the room in 3D and the Rerun viewer, each with its own licence
 
 # The plots are kept once, in docs/figures. Copy only those the page uses; a missing one stops the build.
 grep -o 'figures/[A-Za-z0-9_-]*\.png' site/index.html | sort -u | while read -r figure; do

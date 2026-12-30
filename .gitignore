@@ -36,6 +36,8 @@ scannetpp/
 *.safetensors
 *.onnx
 *.bin
+# the one public room of the project page (ARKitScenes, not ScanNet++)
+!/site/room/room.bin
 *.mkv
 *.npy
 *.npz

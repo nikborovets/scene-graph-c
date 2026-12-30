@@ -22,6 +22,12 @@ dataset. Access to ScanNet++ is given by its authors, for non-commercial researc
 
   C. Yeshwanth, Y.-C. Liu, M. Niessner, A. Dai. ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes. ICCV 2023.
 
+Data derived from ARKitScenes
+-----------------------------
+site/room/ holds one room of ARKitScenes (Apple), video 47669927, for the 3D view on the project page: a reduced and
+coloured point cloud, photos, a depth picture and labels, changed and blurred in private spots. It is NOT under the MIT
+licence. It is shared for non-commercial use only, under site/room/LICENSE-ARKITSCENES.txt. Apple does not endorse this work.
+
 Model weights
 -------------
 No weights are included. This work used the following models, each under its own licence:
@@ -37,3 +43,6 @@ Third-party software
 --------------------
 The packages that the code uses or that the Docker image installs (for example PyTorch, Transformers, Open3D, uv and
 the packages in uv.lock) are not part of this repository and keep their own licences.
+
+site/rerun/ holds a copy of the Rerun web viewer 0.46.1 (Rerun Technologies AB), under MIT or Apache-2.0; see
+site/rerun/README.txt.

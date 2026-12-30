@@ -20,6 +20,7 @@
   <nav aria-label="Project links">
     <a class="main-link" href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/report.md">Read the report</a>
     <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/slides/scene-graph-c-slides.pdf">Slides (PDF)</a>
+    <a href="#room">See a room in 3D</a>
     <a href="https://github.com/nikborovets/scene-graph-c">Code</a>
     <a href="https://github.com/nikborovets/scene-graph-c/tree/HEAD/docs/notebook">Experiment notebooks</a>
   </nav>
@@ -88,7 +89,7 @@
 
 <section class="wrap" id="pipeline" aria-labelledby="pipe-h">
   <h2 id="pipe-h">The pipeline</h2>
-  <p>Two segmenters feed the same 3D stages: SAM 3, and Grounding DINO with SAM 2.1. Each has its own tuned settings.</p>
+  <p>Two segmenters feed the same 3D stages: SAM 3, and Grounding DINO with SAM 2.1. Each has its own tuned settings. You can also <a href="#room">follow one real object through these steps in 3D</a>.</p>
   <ol class="steps">
     <li>
       <svg viewBox="0 0 96 64" aria-hidden="true"><path class="l" d="M12 8h72v48H12zM12 44h72"/><path class="a" d="M42 44V28h16v16zM58 32h6v7h-6"/></svg>
@@ -202,11 +203,82 @@
     <li><strong>Fine differences.</strong> The main test rests on two held-out scenes. Differences of one or two objects there cannot be resolved.</li>
   </ul>
 </section>
+<section class="wrap" id="room" aria-labelledby="room-h">
+  <h2 id="room-h">One real room in 3D</h2>
+  <p>Follow one object through the pipeline: a keyboard that was taken out of the graph of a real room and put back. The last step shows the whole room, with what was missed.</p>
+
+  <div class="toy r3">
+    <p class="toy-flag"><strong>A demonstration, not part of the results above.</strong> This is one living room with a study from another dataset, ARKitScenes. It was chosen for its many small objects, and it cannot show which model is better.</p>
+    <fieldset class="r3-choice r3-only"><legend>Viewer</legend>
+      <label><input type="radio" name="r3-viewer" value="own" data-name="the light view" data-script="room3d.js" data-size="0.7" checked> Lightweight (0.7 MB)</label>
+      <label><input type="radio" name="r3-viewer" value="rerun" data-name="Rerun" data-script="room3d-rerun.js" data-size="25.5"> Rerun (25.5 MB, best on a computer)</label>
+      <span class="r3-state" role="status"></span>
+    </fieldset>
+    <div class="r3-body">
+      <div class="r3-left">
+      <figure class="r3-view">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="room/poster-dark.webp">
+          <img src="room/poster-light.webp" width="1240" height="960" loading="lazy" alt="Point cloud of a living room with a study, seen from above: a desk with shelves, a table, a sofa, a rug and a wall with pictures.">
+        </picture>
+        <canvas class="r3-stage" data-viewer="own" tabindex="0" aria-label="3D view of the room. Arrow keys turn it, plus and minus zoom." hidden></canvas>
+        <div class="r3-names" data-viewer="own" aria-hidden="true" hidden></div>
+        <div class="r3-zoom" data-viewer="own" hidden><button type="button" class="r3-in" aria-label="Zoom in">+</button><button type="button" class="r3-out" aria-label="Zoom out">−</button></div>
+        <div class="r3-stage" data-viewer="rerun" role="group" aria-label="The room in Rerun, for a mouse or touch. The lightweight viewer can be turned with the arrow keys." hidden></div>
+        <button type="button" class="primary r3-load" hidden>Open in 3D</button>
+      </figure>
+      <p class="r3-hint" hidden><span class="r3-mouse">Drag to turn the room, drag with the right button to move it. Click into the picture, then the wheel zooms.</span><span class="r3-finger">One finger turns the room, <span data-viewer="own">two fingers move and zoom it</span><span data-viewer="rerun" hidden>two fingers zoom it</span>. To scroll the page, swipe next to the picture.</span></p>
+      <ul class="key" aria-label="Key">
+        <li class="k-removed">removed, not found</li><li class="k-back">put back</li><li class="k-extra">extra</li>
+      </ul>
+      </div>
+      <ol class="r3-steps">
+        <li>
+          <h3>One photo</h3>
+          <div>
+            <p>SAM 3 outlines the keyboard in a photo. The blue pyramid shows where the iPad was.</p>
+            <div class="r3-photo"><img src="room/desk.webp" width="660" height="495" loading="lazy" alt="Photo of a desk with a stack of folders, a calculator and a white keyboard. The keyboard is outlined."><svg viewBox="0 0 660 495" aria-hidden="true"><path d="M269 283 278 290 298 294 309 300 330 303 335 306 346 307 358 312 380 316 391 321 415 325 437 333 442 332 450 334 471 343 479 344 487 349 502 351 520 362 533 362 575 368 585 367 597 355 600 347 623 320 643 302 642 295 638 292 618 285 592 282 587 279 577 278 557 272 549 272 530 267 520 266 517 263 503 260 475 256 470 253 457 253 453 251 444 250 428 244 418 244 400 238 390 238 386 235 362 232 355 228 344 228 332 229 295 263z"/></svg></div>
+          </div>
+        </li>
+        <li>
+          <h3>Its pixels become 3D points</h3>
+          <div>
+            <p>The iPad also measures depth, shown here from dark (near) to light (far). With it, the depth pixels inside the outline are lifted into the room as points. A sample of them is shown.</p>
+            <div class="r3-photo"><img src="room/depth.webp" width="660" height="495" loading="lazy" alt="The same view as a depth picture: near things are dark, far things are lighter."><svg viewBox="0 0 660 495" aria-hidden="true"><path class="plain" d="M269 283 278 290 298 294 309 300 330 303 335 306 346 307 358 312 380 316 391 321 415 325 437 333 442 332 450 334 471 343 479 344 487 349 502 351 520 362 533 362 575 368 585 367 597 355 600 347 623 320 643 302 642 295 638 292 618 285 592 282 587 279 577 278 557 272 549 272 530 267 520 266 517 263 503 260 475 256 470 253 457 253 453 251 444 250 428 244 418 244 400 238 390 238 386 235 362 232 355 228 344 228 332 229 295 263z"/></svg></div>
+          </div>
+        </li>
+        <li>
+          <h3>Many photos, one object</h3>
+          <div><p>The same is done in every frame, and points that belong together are merged. SAM 3 outlined the keyboard in 50 of the 55 frames that should show it. <span class="r3-frames"></span></p></div>
+        </li>
+        <li>
+          <h3>Back in the graph</h3>
+          <div><p>The box is the object that was found. Its centre is less than 1 cm from the label, and the limit is 25 cm. It is attached <em>on</em> the desk, as before. Grounding DINO + SAM 2.1 put back the same keyboard, from 25 of 43 frames.</p></div>
+        </li>
+        <li>
+          <h3>The whole room</h3>
+          <div>
+            <p>In one test round, 48 of the 192 small objects were taken out of the graph, 20 of them from classes that the models do not look for. SAM 3 put back 7 and added 10 extra objects. Grounding DINO + SAM 2.1 put back 7 and added 1. One room cannot show which model is better.</p>
+            <fieldset class="r3-only"><legend>Show</legend>
+              <label><input type="radio" name="r3-model" value="sam3" checked> SAM 3</label>
+              <label><input type="radio" name="r3-model" value="gdino_sam2"> Grounding DINO + SAM 2.1</label>
+            </fieldset>
+            <div class="buttons r3-only"><button type="button" data-spot="missed">A missed object</button><button type="button" data-spot="extra">An extra object</button><button type="button" data-spot="all">Whole room</button></div>
+            <p class="r3-note r3-only" role="status"></p>
+            <p class="note r3-small">One framed picture on the wall is an error of the labels, not of a model: its label covers only one side of the frame. SAM 3 found the whole picture, but it is counted as missed and as extra.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <p class="note r3-small">AI agents made the labels. The author then checked 60 of the 202 at random: 58 names were right or acceptable, and 6 outlines covered only a part of the object. The room is drawn from the dataset’s laser scan and coloured from the iPad video; the points of the keyboard come from the iPad’s own depth. Camera poses were registered to the laser scan, so they are better than the iPad’s own. Private spots are blurred. How the examples were chosen: of the six objects put back by both models, the keyboard is the one that SAM 3 outlined in the most frames. Of the removed objects that the models look for, the missed box is the only one that both outlined but dropped. The extra picture of SAM 3 was picked by hand, because it is easy to see; its other extra objects are two more pictures, five pieces of paper, a box and a towel.</p>
+    <p class="note r3-small">Data: <a href="https://github.com/apple-aiml-research/ARKitScenes">ARKitScenes</a> by Apple, video 47669927, changed (reduced, coloured, labelled), for non-commercial use, <a href="room/LICENSE-ARKITSCENES.txt">Apple’s licence</a>. G. Baruch et al., <cite>ARKitScenes: A Diverse Real-World Dataset for 3D Indoor Scene Understanding Using Mobile RGB-D Data</cite>, NeurIPS Datasets and Benchmarks 2021. Apple does not endorse this work. This data is not under the MIT licence of the code. The second viewer is <a href="https://rerun.io">Rerun</a> 0.46.1, <a href="rerun/README.txt">MIT or Apache 2.0</a>.</p>
+  </div>
+</section>
 </main>
 
 <footer class="wrap" id="credits">
   <h2>Data, models and credits</h2>
-  <p>The scans are from <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/">ScanNet++</a>, used for non-commercial research under its <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf">terms of use</a>. This page contains no ScanNet++ images, depth, meshes or point clouds. Its plots show scores and counts computed from the project’s runs, and its drawings are original.</p>
+  <p>The scans behind the results are from <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/">ScanNet++</a>, used for non-commercial research under its <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf">terms of use</a>. This page contains no ScanNet++ images, depth, meshes or point clouds. Its plots show scores and counts computed from the project’s runs, and its drawings are original. The room in 3D is not from ScanNet++ but from ARKitScenes, <a href="#room">with its own credit and licence</a>.</p>
   <p>Chandan Yeshwanth, Yueh-Cheng Liu, Matthias Nießner and Angela Dai. <cite>ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes.</cite> ICCV 2023.</p>
   <details>
     <summary>BibTeX for ScanNet++</summary>
@@ -219,7 +291,7 @@
   </details>
   <p>Models: <a href="https://github.com/facebookresearch/sam3">SAM 3</a> (SAM Materials, Meta, used under the SAM License), <a href="https://github.com/IDEA-Research/GroundingDINO">Grounding DINO</a> and <a href="https://github.com/facebookresearch/sam2">SAM 2.1</a>.</p>
   <p>The author set the direction, made or approved many of the main decisions and checked samples of the results by hand. Claude Code was used as a coding agent: it wrote and ran the code and the experiments and drafted the texts. <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/ai_usage.md">Details on AI use</a>.</p>
-  <p>Every result here is taken from the <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/report.md">report</a>, which has the full tables and definitions. © 2026 Nikolai Borovets. The code is under the <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/LICENSE">MIT licence</a>.</p>
+  <p>Every result here, except the numbers of the one room in 3D, is taken from the <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/docs/report.md">report</a>, which has the full tables and definitions. © 2026 Nikolai Borovets. The code is under the <a href="https://github.com/nikborovets/scene-graph-c/blob/HEAD/LICENSE">MIT licence</a>.</p>
 </footer>
 <script src="site.js"></script>
 </body>
